@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo.svg" alt="Personal Portfolio" height="100">
 
-  # Personal Portfolio Frontend
+  # Personal Portfolio
 
   **Flutter web portfolio with a vertical landing page for projects and certificates.**  
   **Portafolio web en Flutter con una página de aterrizaje vertical para proyectos y certificados.**
