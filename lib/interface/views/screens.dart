@@ -1,0 +1,3 @@
+export 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/interface/views/home_screen.dart';
+export 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/interface/views/projects_screen.dart';
+export 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/interface/views/certificates_screen.dart';
