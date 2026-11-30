@@ -21,7 +21,7 @@ class LandingPageProvider extends ChangeNotifier {
       final index = (scrollController.page ?? 0).round();
 
       if (index != _currentIndex) {
-        html.window.history.pushState(null, 'none', '#/${_pages[index]}');
+        html.window.history.pushState(null, 'none', '/${_pages[index]}');
         _currentIndex = index;
         html.document.title = _pages[index].toUpperCase();
       }

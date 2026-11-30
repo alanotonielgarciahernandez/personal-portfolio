@@ -1,6 +1,9 @@
 // main.dart
 // Run application.
 
+// Import Flutter web plugins.
+import 'package:flutter_web_plugins/url_strategy.dart';
+
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';
 
@@ -17,7 +20,10 @@ import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/theme/
 import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/router/router.dart';
 
 
-void main() => runApp( const AppState() );
+void main() {
+  usePathUrlStrategy();
+  runApp( const AppState() );
+}
 
 class AppState extends StatelessWidget
 {
