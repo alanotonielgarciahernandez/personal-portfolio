@@ -71,6 +71,7 @@ flutter:
 
   assets:
     - assets/background.jpg
+    - assets/logo.png
     - assets/logo.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see
