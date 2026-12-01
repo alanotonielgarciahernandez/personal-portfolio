@@ -46,8 +46,8 @@
 ### Steps / Pasos
 
 ```bash
-git clone https://github.com/alanotonielgarciahernandez/personal-portfolio-frontend.git
-cd personal-portfolio-frontend
+git clone https://github.com/alanotonielgarciahernandez/personal-portfolio.git
+cd personal-portfolio
 flutter pub get
 flutter run -d chrome
 ```
