@@ -2,7 +2,7 @@
 // Projects screen for the app.
 
 // Import Flutter material.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/widgets/grid_container.dart';
+import 'package:personal_portfolio/widgets/grid_container.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProjectsScreen extends StatelessWidget

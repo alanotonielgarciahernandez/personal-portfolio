@@ -5,7 +5,7 @@
 import 'package:fluro/fluro.dart';
 
 // Import screens.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/interface/views/screens.dart';
+import 'package:personal_portfolio/interface/views/screens.dart';
 
 class DestinationHandlers {
   static Handler projects = Handler(

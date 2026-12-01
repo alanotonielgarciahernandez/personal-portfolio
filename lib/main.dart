@@ -11,13 +11,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 // Import Providers.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/providers/landing_page_provider.dart';
+import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
 // Import App Theme.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/theme/app_theme.dart';
+import 'package:personal_portfolio/theme/app_theme.dart';
 
 // Import App Router.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/router/router.dart';
+import 'package:personal_portfolio/router/router.dart';
 
 
 void main() {

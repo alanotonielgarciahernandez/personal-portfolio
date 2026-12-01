@@ -2,12 +2,12 @@
 // Handlers for landing page routes.
 
 // Import Fluro.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/app.dart';
+import 'package:personal_portfolio/app.dart';
 import 'package:fluro/fluro.dart';
 
 // Import Provider.
 import 'package:provider/provider.dart';
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/providers/landing_page_provider.dart';
+import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
 final landingPageHandler = Handler( handlerFunc: ( context, params )
   {

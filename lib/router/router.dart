@@ -5,8 +5,8 @@
 import 'package:fluro/fluro.dart';
 
 // Import handlers.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/router/destination_handlers.dart';
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/router/landing_page_handlers.dart';
+import 'package:personal_portfolio/router/destination_handlers.dart';
+import 'package:personal_portfolio/router/landing_page_handlers.dart';
 
 class AppRouter
 {

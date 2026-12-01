@@ -5,7 +5,7 @@
 import 'package:material_ui/material_ui.dart';
 
 // Import widgets.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/widgets/widgets.dart';
+import 'package:personal_portfolio/widgets/widgets.dart';
 
 class CertificatesScreen extends StatelessWidget
 {

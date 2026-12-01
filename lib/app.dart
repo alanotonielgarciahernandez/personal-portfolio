@@ -5,10 +5,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:provider/provider.dart';
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/providers/landing_page_provider.dart';
+import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
 // Import screens.
-import 'package:alan_otoniel_garcia_hernandez_personal_portfolio_frontend/interface/views/screens.dart';
+import 'package:personal_portfolio/interface/views/screens.dart';
 
 class App extends StatelessWidget
 {
