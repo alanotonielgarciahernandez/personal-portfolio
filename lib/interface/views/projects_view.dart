@@ -1,32 +1,28 @@
-// certificates_screen.dart
-// Certificates screen for the app.
+// projects_view.dart
+// Projects view for the app.
 
 // Import Flutter material.
+import 'package:personal_portfolio/widgets/grid_container.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Import widgets.
-import 'package:personal_portfolio/widgets/widgets.dart';
-
-class CertificatesScreen extends StatelessWidget
+class ProjectsView extends StatelessWidget
 {
-  const CertificatesScreen( { super.key } );
+  const ProjectsView( { super.key } );
 
   @override
   Widget build( BuildContext context )
   {
     return Scaffold(
       body: Column(
-        spacing: 16.0,
-      
         children: [
           Container(
-            padding: EdgeInsets.all( 16.0 ),
+            padding: EdgeInsets.all( 50.0 ),
             alignment: Alignment.topCenter,
       
             child: Text(
               style: TextStyle( fontSize: 24.0, fontWeight: FontWeight.bold ),
       
-              'Certified Courses',
+              'Featured Projects',
             ),
           ),
       
@@ -36,10 +32,10 @@ class CertificatesScreen extends StatelessWidget
       
             child: GridContainer(
               elements: [
-                'Certificate 1',
-                'Certificate 2',
-                'Certificate 3',
-                'Certificate 4',
+                'Project 1',
+                'Project 2',
+                'Project 3',
+                'Project 4',
               ],
             ),
           ),

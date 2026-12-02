@@ -1,13 +1,13 @@
-// home_screen.dart
-// Home screen for the app.
+// home_view.dart
+// Home view for the app.
 
 // Import Flutter packages.
 import 'package:material_ui/material_ui.dart';
 
 
-class HomeScreen extends StatelessWidget
+class HomeView extends StatelessWidget
 {
-  const HomeScreen( { super.key } );
+  const HomeView( { super.key } );
 
   @override
   Widget build( BuildContext context )

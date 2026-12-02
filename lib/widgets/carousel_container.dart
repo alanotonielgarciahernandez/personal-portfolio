@@ -1,5 +1,5 @@
 // carousel_container.dart
-// Carousel container widget used in projects and certificates screen.
+// Carousel container widget used in projects and certificates views.
 
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:universal_html/html.dart' as html;
 
+import 'package:personal_portfolio/helpers/string_extensions.dart';
+
 class LandingPageProvider extends ChangeNotifier {
   var scrollController = PageController();
 
@@ -12,30 +14,38 @@ class LandingPageProvider extends ChangeNotifier {
 
   int _currentIndex = 0;
 
+  int get currentIndex => _currentIndex;
+
+  List< String > get pages => List.unmodifiable( _pages );
+
   void createScrollController( String routeName ) {
-    scrollController = PageController( initialPage: getPageIndex( routeName ) );
+    final index = getPageIndex( routeName );
+    _currentIndex = index;
 
-    html.document.title = _pages[getPageIndex(routeName)].toUpperCase();
+    scrollController = PageController( initialPage: index );
 
-    scrollController.addListener(() {
-      final index = (scrollController.page ?? 0).round();
+    html.document.title = _pages[ index ].capitalize();
 
-      if (index != _currentIndex) {
-        html.window.history.pushState(null, 'none', '/${_pages[index]}');
-        _currentIndex = index;
-        html.document.title = _pages[index].toUpperCase();
+    scrollController.addListener( () {
+      final pageIndex = ( scrollController.page ?? 0 ).round();
+
+      if ( pageIndex != _currentIndex ) {
+        html.window.history.pushState( null, 'none', '/${ _pages[pageIndex] }' );
+        _currentIndex = pageIndex;
+        html.document.title = _pages[ pageIndex ].capitalize();
+        notifyListeners();
       }
-    });
+    } );
   }
 
-  int getPageIndex(String routeName) {
-    return !_pages.contains(routeName) ? 0 : _pages.indexOf(routeName);
+  int getPageIndex( String routeName ) {
+    return !_pages.contains( routeName ) ? 0 : _pages.indexOf( routeName );
   }
 
-  void goTo(int index) {
+  void goTo( int index ) {
     scrollController.animateToPage(
       index,
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration( milliseconds: 300 ),
       curve: Curves.easeInOut,
     );
   }

@@ -1,5 +1,5 @@
 // grid_container.dart
-// Grid container widget used in projects and certificates screen.
+// Grid container widget used in projects and certificates views.
 
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';

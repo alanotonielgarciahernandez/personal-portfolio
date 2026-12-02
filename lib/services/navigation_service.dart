@@ -1,5 +1,5 @@
 // navigation_service.dart
-// Service for navigating between screens.
+// Service for navigating between views.
 
 import 'package:material_ui/material_ui.dart';
 

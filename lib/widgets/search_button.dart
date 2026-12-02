@@ -1,5 +1,5 @@
 // search_button.dart
-// Search button widget used in projects and certificates screen.
+// Search button widget used in projects and certificates views.
 
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';

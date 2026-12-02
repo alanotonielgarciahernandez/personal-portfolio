@@ -4,19 +4,19 @@
 // Import Fluro.
 import 'package:fluro/fluro.dart';
 
-// Import screens.
-import 'package:personal_portfolio/interface/views/screens.dart';
+// Import views.
+import 'package:personal_portfolio/interface/views/views.dart';
 
 class DestinationHandlers {
   static Handler projects = Handler(
     handlerFunc: ( context, params ) {
-      return const ProjectsScreen();
+      return const ProjectsView();
     }
   );
 
   static Handler certificates = Handler(
     handlerFunc: ( context, params ) {
-      return const CertificatesScreen();
+      return const CertificatesView();
     }
   );
 }

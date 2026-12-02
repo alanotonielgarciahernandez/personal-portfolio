@@ -4,11 +4,7 @@
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';
 
-import 'package:provider/provider.dart';
-import 'package:personal_portfolio/providers/landing_page_provider.dart';
-
-// Import screens.
-import 'package:personal_portfolio/interface/views/screens.dart';
+import 'package:personal_portfolio/interface/layouts/main_layout.dart';
 
 class App extends StatelessWidget
 {
@@ -17,17 +13,6 @@ class App extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
-    final pageProvider = Provider.of< LandingPageProvider >( context, listen: false );
-
-    return PageView(
-      controller: pageProvider.scrollController,
-      scrollDirection: Axis.vertical,
-
-      children: [
-        HomeScreen(),
-        ProjectsScreen(),
-        CertificatesScreen(),
-      ],
-    );
+    return MainLayout();
   }
 }
