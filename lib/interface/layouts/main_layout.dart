@@ -15,21 +15,25 @@ import 'package:personal_portfolio/interface/views/views.dart';
 import 'package:personal_portfolio/widgets/widgets.dart';
 
 
-class MainLayout extends StatelessWidget {
+class MainLayout extends StatelessWidget
+{
   const MainLayout( { super.key } );
 
   @override
-  Widget build( BuildContext context ) {
+  Widget build( BuildContext context )
+  {
     final pageProvider = Provider.of< LandingPageProvider >( context, listen: false );
     
     return Scaffold(
       body: Stack(
-        children: [
+        children:
+        [
           PageView(
             controller: pageProvider.scrollController,
             scrollDirection: Axis.vertical,
 
-            children: [
+            children:
+            [
               HomeView(),
               ProjectsView(),
               CertificatesView(),

@@ -4,11 +4,13 @@
 // Import Flutter packages.
 import 'package:material_ui/material_ui.dart';
 
-class ProjectContainer extends StatelessWidget {
+class ProjectContainer extends StatelessWidget
+{
   const ProjectContainer( { super.key } );
 
   @override
-  Widget build( BuildContext context ) {
+  Widget build( BuildContext context )
+  {
     return Card(
       margin: const EdgeInsets.all( 16.0 ),
 
@@ -18,7 +20,8 @@ class ProjectContainer extends StatelessWidget {
           spacing: 16.0,
           crossAxisAlignment: CrossAxisAlignment.start,
         
-          children: [
+          children:
+          [
             Expanded(
               child: Placeholder()
             ),
@@ -28,7 +31,8 @@ class ProjectContainer extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 16.0,
 
-                children: [
+                children:
+                [
                   const Text(
                     style: TextStyle( fontSize: 24.0, fontWeight: FontWeight.bold ),
 
@@ -59,7 +63,8 @@ class ProjectContainer extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 8.0,
                       
-                      children: [
+                      children:
+                      [
                         Icon( Icons.open_in_new_rounded ),
                         Text( 'View Project' ),
                       ],

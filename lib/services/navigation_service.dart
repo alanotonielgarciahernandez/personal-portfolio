@@ -5,14 +5,17 @@
 import 'package:material_ui/material_ui.dart';
 
 
-class NavigationService {
+class NavigationService
+{
   static GlobalKey< NavigatorState > navigatorKey = GlobalKey< NavigatorState >();
 
-  static Future<Object?>? navigateTo( String routeName ) {
+  static Future<Object?>? navigateTo( String routeName )
+  {
     return navigatorKey.currentState?.pushNamed( routeName );
   }
 
-  static Future<Object?>? replaceTo( String routeName ) {
+  static Future<Object?>? replaceTo( String routeName )
+  {
     return navigatorKey.currentState?.pushReplacementNamed( routeName );
   }
 }

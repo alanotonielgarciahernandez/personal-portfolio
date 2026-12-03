@@ -4,10 +4,13 @@
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';
 
-// Import Provider.
+// Import Providers.
 import 'package:provider/provider.dart';
-import 'package:personal_portfolio/helpers/string_extensions.dart';
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
+
+
+// Import Helpers.
+import 'package:personal_portfolio/helpers/string_extensions.dart';
 
 class SideNav extends StatelessWidget
 {
@@ -26,7 +29,8 @@ class SideNav extends StatelessWidget
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+        children:
+        [
           for ( var index = 0; index < pages.length; index++ )
             _NavButton(
               label: pages[ index ].capitalize(),
@@ -41,11 +45,13 @@ class SideNav extends StatelessWidget
 
 class _NavButton extends StatelessWidget
 {
-  const _NavButton( {
-    required this.label,
-    required this.selected,
-    required this.onPressed,
-  } );
+  const _NavButton(
+    {
+      required this.label,
+      required this.selected,
+      required this.onPressed,
+    }
+  );
 
   final String label;
   final bool selected;

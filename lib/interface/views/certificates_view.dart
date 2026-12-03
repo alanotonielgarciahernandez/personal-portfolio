@@ -15,30 +15,27 @@ class CertificatesView extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
-    return Scaffold(
-      body: Column(
-        spacing: 16.0,
-      
-        children: [
-          Container(
-            padding: EdgeInsets.all( 16.0 ),
-            alignment: Alignment.topCenter,
-      
-            child: Text(
-              style: TextStyle( fontSize: 24.0, fontWeight: FontWeight.bold ),
-      
-              'Certified Courses',
-            ),
+    return Column(      
+      children:
+      [
+        Container(
+          padding: EdgeInsets.all( 16.0 ),
+          alignment: Alignment.topCenter,
+    
+          child: Text(
+            style: TextStyle( fontSize: 24.0, fontWeight: FontWeight.bold ),
+    
+            'Certified Courses',
           ),
-      
-          SizedBox(
-            width: MediaQuery.of( context ).size.width * 0.8,
-            height: MediaQuery.of( context ).size.height * 0.8,
-      
-            child: CarouselContainer(),
-          ),
-        ],
-      ),
+        ),
+    
+        SizedBox(
+          width: MediaQuery.of( context ).size.width * 0.8,
+          height: MediaQuery.of( context ).size.height * 0.8,
+    
+          child: CarouselContainer(),
+        ),
+      ],
     );
   }
 }

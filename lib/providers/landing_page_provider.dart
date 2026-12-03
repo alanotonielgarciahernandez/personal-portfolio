@@ -9,10 +9,12 @@ import 'package:universal_html/html.dart' as html;
 import 'package:personal_portfolio/helpers/string_extensions.dart';
 
 
-class LandingPageProvider extends ChangeNotifier {
+class LandingPageProvider extends ChangeNotifier
+{
   var scrollController = PageController();
 
-  final List< String > _pages = [
+  final List< String > _pages =
+  [
     'home',
     'projects',
     'certificates',
@@ -24,7 +26,8 @@ class LandingPageProvider extends ChangeNotifier {
 
   List< String > get pages => List.unmodifiable( _pages );
 
-  void createScrollController( String routeName ) {
+  void createScrollController( String routeName )
+  {
     final index = getPageIndex( routeName );
     _currentIndex = index;
 
@@ -32,23 +35,29 @@ class LandingPageProvider extends ChangeNotifier {
 
     html.document.title = _pages[ index ].capitalize();
 
-    scrollController.addListener( () {
-      final pageIndex = ( scrollController.page ?? 0 ).round();
+    scrollController.addListener(
+      ()
+      {
+        final pageIndex = ( scrollController.page ?? 0 ).round();
 
-      if ( pageIndex != _currentIndex ) {
-        html.window.history.pushState( null, 'none', '/${ _pages[pageIndex] }' );
-        _currentIndex = pageIndex;
-        html.document.title = _pages[ pageIndex ].capitalize();
-        notifyListeners();
+        if ( pageIndex != _currentIndex )
+        {
+          html.window.history.pushState( null, 'none', '/${ _pages[pageIndex] }' );
+          _currentIndex = pageIndex;
+          html.document.title = _pages[ pageIndex ].capitalize();
+          notifyListeners();
+        }
       }
-    } );
+    );
   }
 
-  int getPageIndex( String routeName ) {
+  int getPageIndex( String routeName )
+  {
     return !_pages.contains( routeName ) ? 0 : _pages.indexOf( routeName );
   }
 
-  void goTo( int index ) {
+  void goTo( int index )
+  {
     scrollController.animateToPage(
       index,
       duration: const Duration( milliseconds: 300 ),

@@ -21,7 +21,8 @@ class AppRouter
   static String projectRoute      = '/projects/:projectId';
   static String certificateRoute  = '/certificates/:certificateId';
 
-  static void configureRoutes() {
+  static void configureRoutes()
+  {
     // Landing Page Router
     router.define( '/:page', handler: landingPageHandler, transitionType: TransitionType.none );
 

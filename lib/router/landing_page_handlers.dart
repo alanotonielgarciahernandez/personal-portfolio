@@ -15,13 +15,15 @@ final landingPageHandler = Handler(
   {
     final page = params[ 'page' ]!.first;
 
-    if ( page != '/' ) {
-      final pageProvider = Provider.of< LandingPageProvider >(context!, listen: false);
+    if ( page != '/' )
+    {
+      final pageProvider = Provider.of< LandingPageProvider >( context!, listen: false );
 
       pageProvider.createScrollController( page );
 
       return const App();
     }
+    
     return null;
   }
 );

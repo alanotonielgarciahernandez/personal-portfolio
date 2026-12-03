@@ -8,15 +8,18 @@ import 'package:fluro/fluro.dart';
 import 'package:personal_portfolio/interface/views/views.dart';
 
 
-class DestinationHandlers {
+class DestinationHandlers
+{
   static Handler projects = Handler(
-    handlerFunc: ( context, params ) {
+    handlerFunc: ( context, params )
+    {
       return const ProjectsView();
     }
   );
 
   static Handler certificates = Handler(
-    handlerFunc: ( context, params ) {
+    handlerFunc: ( context, params )
+    {
       return const CertificatesView();
     }
   );

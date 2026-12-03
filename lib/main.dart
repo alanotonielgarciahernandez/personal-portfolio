@@ -20,7 +20,8 @@ import 'package:personal_portfolio/theme/app_theme.dart';
 import 'package:personal_portfolio/router/router.dart';
 
 
-void main() {
+void main()
+{
   usePathUrlStrategy();
   runApp( const AppState() );
 }
@@ -33,7 +34,8 @@ class AppState extends StatelessWidget
   Widget build( BuildContext context )
   {
     return MultiProvider(
-      providers: [
+      providers:
+      [
         ChangeNotifierProvider(
           create: ( _ ) => LandingPageProvider(),
         ),
@@ -55,7 +57,8 @@ class MyApp extends StatefulWidget
 class _MyAppState extends State< MyApp >
 {
   @override
-  void initState() {
+  void initState()
+  {
     super.initState();
     AppRouter.configureRoutes();
   }

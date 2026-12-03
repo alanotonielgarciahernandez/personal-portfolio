@@ -8,17 +8,20 @@ import 'package:flutter/widgets.dart';
 import 'package:personal_portfolio/widgets/widgets.dart';
 
 
-class CarouselContainer extends StatelessWidget {
+class CarouselContainer extends StatelessWidget
+{
   const CarouselContainer( { super.key } );
 
   @override
-  Widget build( BuildContext context ) {
+  Widget build( BuildContext context )
+  {
     return PageView(
       //controller: pageProvider.scrollController,
       scrollDirection: Axis.vertical,
       
 
-      children: [
+      children:
+      [
         ProjectContainer(),
         ProjectContainer(),
         ProjectContainer(),
