@@ -9,7 +9,9 @@ import 'package:fluro/fluro.dart';
 import 'package:provider/provider.dart';
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
-final landingPageHandler = Handler( handlerFunc: ( context, params )
+
+final landingPageHandler = Handler(
+  handlerFunc: ( context, params )
   {
     final page = params[ 'page' ]!.first;
 
@@ -21,4 +23,5 @@ final landingPageHandler = Handler( handlerFunc: ( context, params )
       return const App();
     }
     return null;
-  });
+  }
+);

@@ -2,25 +2,27 @@
 // Carousel container widget used in projects and certificates views.
 
 // Import Flutter material.
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
-class CarouselContainer extends StatelessWidget
-{
+// Import custom widgets.
+import 'package:personal_portfolio/widgets/widgets.dart';
+
+
+class CarouselContainer extends StatelessWidget {
   const CarouselContainer( { super.key } );
 
   @override
-  Widget build( BuildContext context )
-  {
-    return Scaffold(
-      body: CarouselView(
-        scrollDirection: Axis.horizontal,
-        itemExtent: 200.0,
-        children: List<Widget>.generate( 10, ( int index )
-          {
-            return Center( child: Text( 'Item $index' ) );
-          }
-        ),
-      ),
+  Widget build( BuildContext context ) {
+    return PageView(
+      //controller: pageProvider.scrollController,
+      scrollDirection: Axis.vertical,
+      
+
+      children: [
+        ProjectContainer(),
+        ProjectContainer(),
+        ProjectContainer(),
+      ],
     );
   }
 }

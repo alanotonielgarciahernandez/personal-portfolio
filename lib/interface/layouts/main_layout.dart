@@ -4,6 +4,7 @@
 // Import Flutter packages.
 import 'package:material_ui/material_ui.dart';
 
+// Import providers.
 import 'package:provider/provider.dart';
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
@@ -11,7 +12,7 @@ import 'package:personal_portfolio/providers/landing_page_provider.dart';
 import 'package:personal_portfolio/interface/views/views.dart';
 
 // Import widgets.
-import 'package:personal_portfolio/widgets/side_nav.dart';
+import 'package:personal_portfolio/widgets/widgets.dart';
 
 
 class MainLayout extends StatelessWidget {

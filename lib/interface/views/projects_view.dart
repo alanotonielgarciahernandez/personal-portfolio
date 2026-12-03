@@ -2,8 +2,11 @@
 // Projects view for the app.
 
 // Import Flutter material.
-import 'package:personal_portfolio/widgets/grid_container.dart';
 import 'package:material_ui/material_ui.dart';
+
+// Import custom widgets.
+import 'package:personal_portfolio/widgets/widgets.dart';
+
 
 class ProjectsView extends StatelessWidget
 {
@@ -30,14 +33,7 @@ class ProjectsView extends StatelessWidget
             width: MediaQuery.of( context ).size.width * 0.8,
             height: MediaQuery.of( context ).size.height * 0.8,
       
-            child: GridContainer(
-              elements: [
-                'Project 1',
-                'Project 2',
-                'Project 3',
-                'Project 4',
-              ],
-            ),
+            child: CarouselContainer()
           ),
         ],
       ),

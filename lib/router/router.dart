@@ -8,6 +8,7 @@ import 'package:fluro/fluro.dart';
 import 'package:personal_portfolio/router/destination_handlers.dart';
 import 'package:personal_portfolio/router/landing_page_handlers.dart';
 
+
 class AppRouter
 {
   // Fluro router instance.

@@ -1,7 +1,13 @@
+// landing_page_provider.dart
+// Provider for the landing page.
+
+// Import Flutter packages.
 import 'package:material_ui/material_ui.dart';
 import 'package:universal_html/html.dart' as html;
 
+// Import helpers.
 import 'package:personal_portfolio/helpers/string_extensions.dart';
+
 
 class LandingPageProvider extends ChangeNotifier {
   var scrollController = PageController();

@@ -4,8 +4,9 @@
 // Import Flutter material.
 import 'package:material_ui/material_ui.dart';
 
-// Import widgets.
+// Import custom widgets.
 import 'package:personal_portfolio/widgets/widgets.dart';
+
 
 class CertificatesView extends StatelessWidget
 {
@@ -34,14 +35,7 @@ class CertificatesView extends StatelessWidget
             width: MediaQuery.of( context ).size.width * 0.8,
             height: MediaQuery.of( context ).size.height * 0.8,
       
-            child: GridContainer(
-              elements: [
-                'Certificate 1',
-                'Certificate 2',
-                'Certificate 3',
-                'Certificate 4',
-              ],
-            ),
+            child: CarouselContainer(),
           ),
         ],
       ),
