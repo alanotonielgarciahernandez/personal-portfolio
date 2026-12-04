@@ -1,0 +1,9 @@
+[
+    {
+        "title": "Personal Projects",
+        "description": "GitHub-like application for browsing the source of personal projects.\nThe React frontend walks repository trees, previews files, compares commits, tracks issues, and downloads a project at any point in its history.\nA Go API, built with Gin and GraphQL, stores project metadata in MongoDB and reads the repositories on disk through libgit2.",
+        "image": "assets/projects/images/personal-projects.png",
+        "url": "https://projects.alanotonielgarciahernandez.com",
+        "technologies": [ "React", "JavaScript", "Go", "GraphQL", "MongoDB" ]
+    }
+]

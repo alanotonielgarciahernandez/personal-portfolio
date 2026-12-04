@@ -4,13 +4,19 @@
 // Import Flutter material.
 import 'package:flutter/widgets.dart';
 
-// Import custom widgets.
-import 'package:personal_portfolio/widgets/widgets.dart';
-
 
 class CarouselContainer extends StatelessWidget
 {
-  const CarouselContainer( { super.key } );
+  const CarouselContainer(
+    {
+      super.key,
+      required this.items,
+      required this.itemBuilder,
+    }
+  );
+
+  final List< Map< String, dynamic > > items;
+  final Widget Function( Map< String, dynamic > item ) itemBuilder;
 
   @override
   Widget build( BuildContext context )
@@ -22,9 +28,7 @@ class CarouselContainer extends StatelessWidget
 
       children:
       [
-        ProjectContainer(),
-        ProjectContainer(),
-        ProjectContainer(),
+        for ( final item in items ) itemBuilder( item ),
       ],
     );
   }

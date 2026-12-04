@@ -1,16 +1,36 @@
 // projects_view.dart
 // Projects view for the app.
 
-// Import Flutter material.
+// Import Dart packages.
+import 'dart:convert';
+
+// Import Flutter packages.
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 // Import custom widgets.
 import 'package:personal_portfolio/widgets/widgets.dart';
 
 
-class ProjectsView extends StatelessWidget
+class ProjectsView extends StatefulWidget
 {
   const ProjectsView( { super.key } );
+
+  @override
+  State< ProjectsView > createState() => _ProjectsViewState();
+}
+
+class _ProjectsViewState extends State< ProjectsView >
+{
+  late final Future< List< Map< String, dynamic > > > _projects = _loadProjects();
+
+  Future< List< Map< String, dynamic > > > _loadProjects() async
+  {
+    final source = await rootBundle.loadString( 'assets/projects/projects.json' );
+    final decoded = jsonDecode( source ) as List< dynamic >;
+
+    return decoded.cast< Map< String, dynamic > >();
+  }
 
   @override
   Widget build( BuildContext context )
@@ -33,7 +53,27 @@ class ProjectsView extends StatelessWidget
           width: MediaQuery.of( context ).size.width * 0.8,
           height: MediaQuery.of( context ).size.height * 0.8,
     
-          child: CarouselContainer()
+          child: FutureBuilder< List< Map< String, dynamic > > >(
+            future: _projects,
+
+            builder: ( context, snapshot )
+            {
+              if ( snapshot.connectionState != ConnectionState.done )
+              {
+                return const Center( child: CircularProgressIndicator() );
+              }
+
+              if ( snapshot.hasError || snapshot.data == null )
+              {
+                return const Center( child: Text( 'Could not load projects' ) );
+              }
+
+              return CarouselContainer(
+                items: snapshot.data!,
+                itemBuilder: ( item ) => ProjectCard( item: item ),
+              );
+            },
+          ),
         ),
       ],
     );

@@ -72,7 +72,13 @@ flutter:
   assets:
     - assets/background.jpg
     - assets/logo.png
-    - assets/logo.svg
+    
+    - assets/certificates/certificates.json
+    - assets/projects/projects.json
+    
+    - assets/projects/images/personal-projects.png
+
+    - assets/certificates/images/lenguaje-go.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

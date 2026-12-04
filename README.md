@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/logo.svg" alt="Personal Portfolio" height="100">
+  <img src="./logo.svg" alt="Personal Portfolio" height="100">
 
   # Personal Portfolio
 
