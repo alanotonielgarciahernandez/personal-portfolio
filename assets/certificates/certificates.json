@@ -1,7 +1,7 @@
 [
     {
         "title": "Aprende Lenguaje Go desde Cero",
-        "description": "Go from first principles through a production-style backend.\nThe course covers syntax, packages, structs, interfaces, error handling, goroutines, and channels.\nFinally, it builds Twittor, a Twitter-like REST API with MongoDB, JWT authentication, image uploads, and deployment on AWS Lambda, S3, Secrets Manager, and API Gateway.",
+        "description": "Go from first principles through a production-style backend.\n\nThe course covers syntax, packages, structs, interfaces, error handling, goroutines, and channels.\n\nFinally, it builds Twittor, a Twitter-like REST API with MongoDB, JWT authentication, image uploads, and deployment on AWS Lambda, S3, Secrets Manager, and API Gateway.",
         "image": "assets/certificates/images/lenguaje-go.jpg",
         "url": "https://ude.my/UC-7fffa9f9-227f-4a38-acdf-21f42fa6505a",
         "instructor": "Pablo Tilotta",
