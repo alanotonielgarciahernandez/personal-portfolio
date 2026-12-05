@@ -5,7 +5,7 @@
 import 'package:flutter/widgets.dart';
 
 
-class CarouselContainer extends StatelessWidget
+class CarouselContainer extends StatefulWidget
 {
   const CarouselContainer(
     {
@@ -19,16 +19,25 @@ class CarouselContainer extends StatelessWidget
   final Widget Function( Map< String, dynamic > item ) itemBuilder;
 
   @override
+  State< CarouselContainer > createState() => _CarouselContainerState();
+}
+
+class _CarouselContainerState extends State< CarouselContainer > with AutomaticKeepAliveClientMixin
+{
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build( BuildContext context )
   {
+    super.build( context );
+
     return PageView(
-      //controller: pageProvider.scrollController,
       scrollDirection: Axis.vertical,
-      
 
       children:
       [
-        for ( final item in items ) itemBuilder( item ),
+        for ( final item in widget.items ) widget.itemBuilder( item ),
       ],
     );
   }
