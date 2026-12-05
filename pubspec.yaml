@@ -77,6 +77,8 @@ flutter:
     - assets/projects/projects.json
     
     - assets/projects/images/personal-projects.png
+    - assets/projects/images/pass-the-bomb-idea.png
+    - assets/projects/images/tower-of-hell-idea.png
 
     - assets/certificates/images/lenguaje-go.jpg
 

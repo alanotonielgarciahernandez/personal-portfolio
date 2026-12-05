@@ -5,5 +5,19 @@
         "image": "assets/projects/images/personal-projects.png",
         "url": "https://projects.alanotonielgarciahernandez.com",
         "technologies": [ "React", "JavaScript", "Go", "GraphQL", "MongoDB" ]
+    },
+    {
+        "title": "Pass the Bomb Idea",
+        "description": "Roblox experience inspired by Pass the Bomb.\nOne player carries a bomb that can be passed by touch. Players who die are eliminated, and the last one standing wins. When few players remain, sudden death removes the outer map.\nRound, bomb, and map logic are split into version-controlled Luau modules with Rojo.",
+        "image": "assets/projects/images/pass-the-bomb-idea.png",
+        "url": "https://www.roblox.com/games/8321355573/Pass-The-Bomb-Idea",
+        "technologies": [ "Roblox Studio", "Lua" ]
+    },
+    {
+        "title": "Tower of Hell Idea",
+        "description": "Roblox experience inspired by Tower of Hell.\nThe tower is built by stacking random sections, and players must reach the top before the timer hits zero to earn points. When time runs out, everyone returns to the lobby and a new tower is generated.\nTower generation, the timer, and scoring are split into version-controlled Luau modules with Rojo.",
+        "image": "assets/projects/images/tower-of-hell-idea.png",
+        "url": "https://www.roblox.com/games/8320991483/Tower-of-Hell-Idea",
+        "technologies": [ "Roblox Studio", "Lua" ]
     }
 ]
