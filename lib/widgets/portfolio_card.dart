@@ -8,6 +8,9 @@ import 'package:universal_html/html.dart' as html;
 // Import app theme.
 import 'package:personal_portfolio/theme/app_theme.dart';
 
+// Import widgets.
+import 'package:personal_portfolio/widgets/image_carousel.dart';
+
 class PortfolioLink
 {
   const PortfolioLink(
@@ -26,7 +29,8 @@ class PortfolioCard extends StatefulWidget
   const PortfolioCard(
     {
       super.key,
-      required this.image,
+      this.image = '',
+      this.images = const [],
       required this.title,
       required this.description,
       this.buttons = const [],
@@ -35,6 +39,7 @@ class PortfolioCard extends StatefulWidget
   );
 
   final String image;
+  final List< String > images;
   final String title;
   final String description;
   final List< PortfolioLink > buttons;
@@ -77,7 +82,9 @@ class _PortfolioCardState extends State< PortfolioCard >
           [
             Expanded(
               flex: 5,
-              child: _CardImage( image: widget.image ),
+              child: widget.images.isNotEmpty
+                ? ImageCarousel( images: widget.images )
+                : _CardImage( image: widget.image ),
             ),
 
             Expanded(

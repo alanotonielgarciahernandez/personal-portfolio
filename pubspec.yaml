@@ -76,11 +76,9 @@ flutter:
     - assets/certificates/certificates.json
     - assets/projects/projects.json
     
-    - assets/projects/images/personal-projects.png
-    - assets/projects/images/pass-the-bomb-idea.png
-    - assets/projects/images/tower-of-hell-idea.png
+    - assets/projects/images/
 
-    - assets/certificates/images/lenguaje-go.jpg
+    - assets/certificates/images/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

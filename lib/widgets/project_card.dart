@@ -38,8 +38,20 @@ class ProjectCard extends StatelessWidget
       .where( ( button ) => button.message.isNotEmpty )
       .toList();
 
+    final images = ( item[ 'images' ] as List< dynamic >? ?? [] )
+      .map( ( image ) => image.toString() )
+      .where( ( image ) => image.isNotEmpty )
+      .toList();
+
+    final image = item[ 'image' ] as String? ?? '';
+
+    if ( images.isEmpty && image.isNotEmpty )
+    {
+      images.add( image );
+    }
+
     return PortfolioCard(
-      image: item[ 'image' ] as String? ?? '',
+      images: images,
       title: item[ 'title' ] as String? ?? '',
       description: item[ 'description' ] as String? ?? '',
       buttons: buttons,
