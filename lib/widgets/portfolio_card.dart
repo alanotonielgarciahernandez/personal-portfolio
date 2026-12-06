@@ -8,6 +8,19 @@ import 'package:universal_html/html.dart' as html;
 // Import app theme.
 import 'package:personal_portfolio/theme/app_theme.dart';
 
+class PortfolioLink
+{
+  const PortfolioLink(
+    {
+      required this.url,
+      required this.message,
+    }
+  );
+
+  final String url;
+  final String message;
+}
+
 class PortfolioCard extends StatefulWidget
 {
   const PortfolioCard(
@@ -16,8 +29,7 @@ class PortfolioCard extends StatefulWidget
       required this.image,
       required this.title,
       required this.description,
-      required this.actionLabel,
-      this.url,
+      this.buttons = const [],
       this.details,
     }
   );
@@ -25,8 +37,7 @@ class PortfolioCard extends StatefulWidget
   final String image;
   final String title;
   final String description;
-  final String actionLabel;
-  final String? url;
+  final List< PortfolioLink > buttons;
   final Widget? details;
 
   @override
@@ -40,8 +51,6 @@ class _PortfolioCardState extends State< PortfolioCard >
   @override
   Widget build( BuildContext context )
   {
-    final url = widget.url;
-
     return MouseRegion(
       onEnter: ( _ ) => setState( () => _hovered = true ),
       onExit: ( _ ) => setState( () => _hovered = false ),
@@ -107,27 +116,39 @@ class _PortfolioCardState extends State< PortfolioCard >
                     ),
                   ),
 
-                  const SizedBox( height: 24.0 ),
+                  if ( widget.buttons.isNotEmpty ) ...
+                  [
+                    const SizedBox( height: 24.0 ),
 
-                  FilledButton.icon(
-                    onPressed: url == null || url.isEmpty
-                      ? null
-                      : () => html.window.open( url, '_blank' ),
+                    Wrap(
+                      spacing: 12.0,
+                      runSpacing: 12.0,
 
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTheme.primary,
-                      foregroundColor: Colors.white,
-                      disabledBackgroundColor: Colors.white10,
-                      padding: const EdgeInsets.symmetric( horizontal: 18.0, vertical: 14.0 ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular( 10.0 ),
-                      ),
-                      textStyle: const TextStyle( fontSize: 14.0, fontWeight: FontWeight.w600 ),
+                      children:
+                      [
+                        for ( final button in widget.buttons )
+                          FilledButton.icon(
+                            onPressed: button.url.isEmpty
+                              ? null
+                              : () => html.window.open( button.url, '_blank' ),
+
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppTheme.primary,
+                              foregroundColor: Colors.white,
+                              disabledBackgroundColor: Colors.white10,
+                              padding: const EdgeInsets.symmetric( horizontal: 18.0, vertical: 14.0 ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular( 10.0 ),
+                              ),
+                              textStyle: const TextStyle( fontSize: 14.0, fontWeight: FontWeight.w600 ),
+                            ),
+
+                            icon: const Icon( Icons.open_in_new_rounded, size: 18.0 ),
+                            label: Text( button.message ),
+                          ),
+                      ],
                     ),
-
-                    icon: const Icon( Icons.open_in_new_rounded, size: 18.0 ),
-                    label: Text( widget.actionLabel ),
-                  ),
+                  ],
                 ],
               ),
             ),

@@ -25,12 +25,15 @@ class CertificateCard extends StatelessWidget
     final date = item[ 'date' ] as String? ?? '';
     final subtitle = [ instructor, date ].where( ( part ) => part.isNotEmpty ).join( '  ·  ' );
 
+    final url = item[ 'url' ] as String? ?? '';
+
     return PortfolioCard(
       image: item[ 'image' ] as String? ?? '',
       title: item[ 'title' ] as String? ?? '',
       description: item[ 'description' ] as String? ?? '',
-      url: item[ 'url' ] as String?,
-      actionLabel: 'View Certificate',
+      buttons: url.isEmpty
+        ? const []
+        : [ PortfolioLink( url: url, message: 'View Certificate' ) ],
       details: subtitle.isEmpty
         ? null
         : Text(

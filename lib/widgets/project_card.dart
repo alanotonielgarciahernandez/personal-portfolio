@@ -27,12 +27,22 @@ class ProjectCard extends StatelessWidget
       .where( ( technology ) => technology.isNotEmpty )
       .toList();
 
+    final buttons = ( item[ 'buttons' ] as List< dynamic >? ?? [] )
+      .whereType< Map >()
+      .map(
+        ( button ) => PortfolioLink(
+          url: button[ 'url' ]?.toString() ?? '',
+          message: button[ 'message' ]?.toString() ?? '',
+        ),
+      )
+      .where( ( button ) => button.message.isNotEmpty )
+      .toList();
+
     return PortfolioCard(
       image: item[ 'image' ] as String? ?? '',
       title: item[ 'title' ] as String? ?? '',
       description: item[ 'description' ] as String? ?? '',
-      url: item[ 'url' ] as String?,
-      actionLabel: 'View Project',
+      buttons: buttons,
       details: technologies.isEmpty ? null : _TechnologyBadges( technologies: technologies ),
     );
   }
