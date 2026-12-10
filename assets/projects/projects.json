@@ -1,8 +1,30 @@
 [
     {
+        "id": "personal-projects",
         "title": "Personal Projects",
-        "description": "GitHub-like application for browsing the source of personal projects.\n\nThe React frontend walks repository trees, previews files, compares commits, tracks issues, and downloads a project at any point in its history.\n\nA Go API, built with Gin and GraphQL, stores project metadata in MongoDB and reads the repositories on disk through libgit2.",
-        "images": [
+        "summary": "GitHub-like application for browsing the source of personal projects.",
+        "problem": "A project should be browsable in one place: its tree, its files, its commits, its issues, and a download of any point in its history.",
+        "built": "The React frontend walks repository trees, previews files, compares commits, tracks issues, and downloads a project at any point in its history. A Go API, built with Gin and GraphQL, stores project metadata in MongoDB and reads the repositories on disk through libgit2.",
+        "decisions":
+        [
+            "React for the frontend.",
+            "Go, Gin, and GraphQL for the API.",
+            "MongoDB for project metadata, and libgit2 for the repositories on disk."
+        ],
+        "outcome": "The app is published. The React client and the Go API each have a public repository, and the project is under maintenance.",
+        "role": "Solo",
+        "status": "Under Maintenance",
+        "year": "2025",
+        "technologies":
+        [
+            "React",
+            "JavaScript",
+            "Go",
+            "GraphQL",
+            "MongoDB"
+        ],
+        "imagePaths":
+        [
             "assets/projects/images/pp-1.png",
             "assets/projects/images/pp-2.png",
             "assets/projects/images/pp-3.png",
@@ -13,25 +35,49 @@
             "assets/projects/images/pp-8.png",
             "assets/projects/images/pp-9.png"
         ],
-        "buttons": [
+        "links":
+        [
             {
                 "url": "https://projects.alanotonielgarciahernandez.com",
                 "message": "View Project"
             },
             {
                 "url": "https://github.com/alanotonielgarciahernandez/personal-projects-frontend",
-                "message": "View Repository"
+                "message": "View Frontend Repository"
+            },
+            {
+                "url": "https://github.com/alanotonielgarciahernandez/personal-projects-backend",
+                "message": "View Backend Repository"
             }
         ],
-        "technologies": [ "React", "JavaScript", "Go", "GraphQL", "MongoDB" ]
+        "certificateIds": [ "aprende-go" ]
     },
     {
+        "id": "pass-the-bomb-idea",
         "title": "Pass the Bomb Idea",
-        "description": "Roblox experience inspired by Pass the Bomb.\n\nOne player carries a bomb that can be passed by touch. Players who die are eliminated, and the last one standing wins. When few players remain, sudden death removes the outer map.\n\nRound, bomb, and map logic are split into version-controlled Luau modules with Rojo.",
-        "images": [
+        "summary": "Roblox experience inspired by Pass the Bomb.",
+        "problem": "The round needs one bomb that players pass by touch, elimination when a player dies, and a shrinking map when few players remain.",
+        "built": "One player carries a bomb that can be passed by touch. Players who die are eliminated, and the last one standing wins. When few players remain, sudden death removes the outer map.",
+        "decisions":
+        [
+            "Round, bomb, and map logic are split into version-controlled Luau modules with Rojo."
+        ],
+        "outcome": "The experience is published on Roblox, and the Luau source is on GitHub.",
+        "role": "Solo",
+        "status": "Live",
+        "year": "2021",
+        "technologies":
+        [
+            "Roblox Studio",
+            "Lua"
+        ],
+        "imagePaths":
+        [
             "assets/projects/images/ptbi-1.png",
-            "assets/projects/images/ptbi-2.png"        ],
-        "buttons": [
+            "assets/projects/images/ptbi-2.png"
+        ],
+        "links":
+        [
             {
                 "url": "https://www.roblox.com/games/8321355573/Pass-The-Bomb-Idea",
                 "message": "View Project"
@@ -41,16 +87,34 @@
                 "message": "View Repository"
             }
         ],
-        "technologies": [ "Roblox Studio", "Lua" ]
+        "certificateIds": []
     },
     {
+        "id": "tower-of-hell-idea",
         "title": "Tower of Hell Idea",
-        "description": "Roblox experience inspired by Tower of Hell.\n\nThe tower is built by stacking random sections, and players must reach the top before the timer hits zero to earn points. When time runs out, everyone returns to the lobby and a new tower is generated.\n\nTower generation, the timer, and scoring are split into version-controlled Luau modules with Rojo.",
-        "images": [
+        "summary": "Roblox experience inspired by Tower of Hell.",
+        "problem": "The round needs a tower of random sections, a timer, and a return to the lobby when time runs out.",
+        "built": "The tower is built by stacking random sections, and players must reach the top before the timer hits zero to earn points. When time runs out, everyone returns to the lobby and a new tower is generated.",
+        "decisions":
+        [
+            "Tower generation, the timer, and scoring are split into version-controlled Luau modules with Rojo."
+        ],
+        "outcome": "The experience is published on Roblox, and the Luau source is on GitHub.",
+        "role": "Solo",
+        "status": "Live",
+        "year": "2021",
+        "technologies":
+        [
+            "Roblox Studio",
+            "Lua"
+        ],
+        "imagePaths":
+        [
             "assets/projects/images/tohi-1.png",
             "assets/projects/images/tohi-2.png"
         ],
-        "buttons": [
+        "links":
+        [
             {
                 "url": "https://www.roblox.com/games/8320991483/Tower-of-Hell-Idea",
                 "message": "View Project"
@@ -60,6 +124,6 @@
                 "message": "View Repository"
             }
         ],
-        "technologies": [ "Roblox Studio", "Lua" ]
+        "certificateIds": []
     }
 ]

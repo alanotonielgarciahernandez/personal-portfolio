@@ -1,5 +1,5 @@
 // projects_view.dart
-// Projects view for the app.
+// Projects screen: one selected project and a strip of the rest.
 
 // Import Dart packages.
 import 'dart:convert';
@@ -8,8 +8,18 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Import custom widgets.
-import 'package:personal_portfolio/widgets/widgets.dart';
+// Import Provider.
+import 'package:provider/provider.dart';
+import 'package:personal_portfolio/providers/landing_page_provider.dart';
+
+// Import models.
+import 'package:personal_portfolio/models/certificate_model.dart';
+import 'package:personal_portfolio/models/project_model.dart';
+
+// Import widgets.
+import 'package:personal_portfolio/widgets/certificate_overlay.dart';
+import 'package:personal_portfolio/widgets/project_detail_card.dart';
+import 'package:personal_portfolio/widgets/project_strip.dart';
 
 
 class ProjectsView extends StatefulWidget
@@ -22,59 +32,150 @@ class ProjectsView extends StatefulWidget
 
 class _ProjectsViewState extends State< ProjectsView >
 {
-  late final Future< List< Map< String, dynamic > > > _projects = _loadProjects();
+  late final Future< _PortfolioContent > _content = _load();
 
-  Future< List< Map< String, dynamic > > > _loadProjects() async
+  Future< _PortfolioContent > _load() async
   {
-    final source = await rootBundle.loadString( 'assets/projects/projects.json' );
-    final decoded = jsonDecode( source ) as List< dynamic >;
+    final projectsSource = await rootBundle.loadString( 'assets/projects/projects.json' );
+    final certificatesSource = await rootBundle.loadString( 'assets/certificates/certificates.json' );
 
-    return decoded.cast< Map< String, dynamic > >();
+    final projects = ( jsonDecode( projectsSource ) as List< dynamic > )
+      .cast< Map< String, dynamic > >()
+      .map( Project.fromJson )
+      .toList();
+
+    final certificates = ( jsonDecode( certificatesSource ) as List< dynamic > )
+      .cast< Map< String, dynamic > >()
+      .map( Certificate.fromJson )
+      .toList();
+
+    return _PortfolioContent( projects: projects, certificates: certificates );
   }
 
   @override
   Widget build( BuildContext context )
   {
-    return Column(
+    return FutureBuilder< _PortfolioContent >(
+      future: _content,
+
+      builder: ( context, snapshot )
+      {
+        if ( snapshot.connectionState != ConnectionState.done )
+        {
+          return const Center( child: CircularProgressIndicator() );
+        }
+
+        if ( snapshot.hasError || snapshot.data == null )
+        {
+          return const Center( child: Text( 'Could not load projects' ) );
+        }
+
+        return _ProjectsBody( content: snapshot.data! );
+      },
+    );
+  }
+}
+
+class _PortfolioContent
+{
+  const _PortfolioContent(
+    {
+      required this.projects,
+      required this.certificates,
+    }
+  );
+
+  final List< Project > projects;
+  final List< Certificate > certificates;
+}
+
+class _ProjectsBody extends StatelessWidget
+{
+  const _ProjectsBody( { required this.content } );
+
+  final _PortfolioContent content;
+
+  @override
+  Widget build( BuildContext context )
+  {
+    final page = context.watch< LandingPageProvider >();
+    final projects = content.projects;
+
+    if ( projects.isEmpty )
+    {
+      return const Center( child: Text( 'No projects yet' ) );
+    }
+
+    var selected = projects.first;
+
+    for ( final project in projects )
+    {
+      if ( project.id == page.selectedProjectId )
+      {
+        selected = project;
+        break;
+      }
+    }
+
+    return Stack(
       children:
       [
-        Container(
-          padding: EdgeInsets.all( 16.0 ),
-          alignment: Alignment.topCenter,
-    
-          child: Text(
-            style: TextStyle( fontSize: 24.0, fontWeight: FontWeight.bold ),
-    
-            'Featured Projects',
+        Padding(
+          padding: const EdgeInsets.fromLTRB( 24.0, 12.0, 24.0, 16.0 ),
+
+          child: Column(
+            children:
+            [
+              Row(
+                children:
+                [
+                  TextButton(
+                    onPressed: () => page.goTo( 0 ),
+                    child: const Text( 'Home' ),
+                  ),
+
+                  const Spacer(),
+
+                  TextButton(
+                    onPressed: page.openCertificates,
+                    child: const Text( 'Certificates' ),
+                  ),
+                ],
+              ),
+
+              Expanded(
+                child: ProjectDetailCard(
+                  project: selected,
+                  certificates: content.certificates,
+                  onOpenCertificates: page.openCertificates,
+                ),
+              ),
+
+              const SizedBox( height: 12.0 ),
+
+              ProjectStrip(
+                projects: projects,
+                selectedId: selected.id,
+                onSelected: ( project ) => page.selectProject( project.id ),
+              ),
+            ],
           ),
         ),
-    
-        SizedBox(
-          width: MediaQuery.of( context ).size.width * 0.8,
-          height: MediaQuery.of( context ).size.height * 0.8,
-    
-          child: FutureBuilder< List< Map< String, dynamic > > >(
-            future: _projects,
 
-            builder: ( context, snapshot )
-            {
-              if ( snapshot.connectionState != ConnectionState.done )
-              {
-                return const Center( child: CircularProgressIndicator() );
-              }
-
-              if ( snapshot.hasError || snapshot.data == null )
-              {
-                return const Center( child: Text( 'Could not load projects' ) );
-              }
-
-              return CarouselContainer(
-                items: snapshot.data!,
-                itemBuilder: ( item ) => ProjectCard( item: item ),
-              );
-            },
+        if ( page.certificatesOpen ) ...
+        [
+          Positioned.fill(
+            child: GestureDetector(
+              onTap: page.closeCertificates,
+              child: ColoredBox( color: Colors.black.withValues( alpha: 0.72 ) ),
+            ),
           ),
-        ),
+
+          CertificateOverlay(
+            certificates: content.certificates,
+            onClose: page.closeCertificates,
+          ),
+        ],
       ],
     );
   }

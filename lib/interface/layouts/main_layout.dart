@@ -11,9 +11,6 @@ import 'package:personal_portfolio/providers/landing_page_provider.dart';
 // Import views.
 import 'package:personal_portfolio/interface/views/views.dart';
 
-// Import widgets.
-import 'package:personal_portfolio/widgets/widgets.dart';
-
 
 class MainLayout extends StatelessWidget
 {
@@ -25,25 +22,14 @@ class MainLayout extends StatelessWidget
     final pageProvider = Provider.of< LandingPageProvider >( context, listen: false );
     
     return Scaffold(
-      body: Stack(
+      body: PageView(
+        controller: pageProvider.scrollController,
+        scrollDirection: Axis.vertical,
+
         children:
         [
-          PageView(
-            controller: pageProvider.scrollController,
-            scrollDirection: Axis.vertical,
-
-            children:
-            [
-              HomeView(),
-              ProjectsView(),
-              CertificatesView(),
-            ],
-          ),
-
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: SideNav(),
-          ),
+          HomeView(),
+          ProjectsView(),
         ],
       ),
     );

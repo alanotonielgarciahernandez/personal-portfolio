@@ -19,18 +19,15 @@ class AppRouter
 
   // Destination Routes.
   static String projectRoute      = '/projects/:projectId';
-  static String certificateRoute  = '/certificates/:certificateId';
+  static String certificateRoute  = '/certificates';
 
   static void configureRoutes()
   {
-    // Landing Page Router
-    router.define( '/:page', handler: landingPageHandler, transitionType: TransitionType.none );
-
-    // Destination Router
     router.define( projectRoute, handler: DestinationHandlers.projects, transitionType: TransitionType.none );
     router.define( certificateRoute, handler: DestinationHandlers.certificates, transitionType: TransitionType.none );
+    router.define( rootRoute, handler: rootHandler, transitionType: TransitionType.none );
+    router.define( '/:page', handler: landingPageHandler, transitionType: TransitionType.none );
 
-    // 404
-    router.notFoundHandler = landingPageHandler;
+    router.notFoundHandler = rootHandler;
   }
 }

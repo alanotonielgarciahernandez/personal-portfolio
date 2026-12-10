@@ -72,7 +72,7 @@ class _MyAppState extends State< MyApp >
       title: 'Personal Portfolio',
       theme: AppTheme.darkTheme,
 
-      initialRoute: '/home',
+      initialRoute: '/',
       onGenerateRoute: AppRouter.router.generator,
     );
   }

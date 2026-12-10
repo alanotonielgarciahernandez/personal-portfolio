@@ -10,20 +10,25 @@ import 'package:provider/provider.dart';
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
 
+final rootHandler = Handler(
+  handlerFunc: ( context, params )
+  {
+    final pageProvider = Provider.of< LandingPageProvider >( context!, listen: false );
+
+    pageProvider.createScrollController( 'home' );
+
+    return const App();
+  }
+);
+
 final landingPageHandler = Handler(
   handlerFunc: ( context, params )
   {
-    final page = params[ 'page' ]!.first;
+    final page = params[ 'page' ]?.first ?? 'home';
+    final pageProvider = Provider.of< LandingPageProvider >( context!, listen: false );
 
-    if ( page != '/' )
-    {
-      final pageProvider = Provider.of< LandingPageProvider >( context!, listen: false );
+    pageProvider.createScrollController( page );
 
-      pageProvider.createScrollController( page );
-
-      return const App();
-    }
-    
-    return null;
+    return const App();
   }
 );
