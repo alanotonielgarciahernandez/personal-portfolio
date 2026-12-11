@@ -167,15 +167,16 @@ class ProjectDetailCard extends StatelessWidget
             children:
             [
               for ( final link in project.links )
-                FilledButton.icon(
+                OutlinedButton.icon(
                   onPressed: () => openInNewTab( link.url ),
 
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppTheme.primary,
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric( horizontal: 16.0, vertical: 12.0 ),
-                    shape: RoundedRectangleBorder( borderRadius: BorderRadius.circular( 8.0 ) ),
-                    textStyle: const TextStyle( fontSize: 14.0, fontWeight: FontWeight.w600 ),
+                    side: BorderSide( color: Colors.white.withValues( alpha: 0.28 ) ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular( 10.0 ),
+                    ),
                   ),
 
                   icon: const Icon( Icons.open_in_new_rounded, size: 18.0 ),
