@@ -33,7 +33,7 @@ class HomeView extends StatelessWidget
 
           child: Image(
             image: AssetImage( 'assets/logo.png' ),
-            width: 120.0,
+            width: 250.0,
           ),
         ),
 
@@ -49,18 +49,107 @@ class HomeView extends StatelessWidget
           child: Padding(
             padding: const EdgeInsets.only( bottom: 24.0 ),
 
-            child: IconButton(
-              tooltip: 'Projects',
+            child: _DownArrow(
               onPressed: () => context.read< LandingPageProvider >().goTo( 1 ),
-
-              icon: const Icon(
-                Icons.keyboard_double_arrow_down_rounded,
-                size: 48.0,
-              ),
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _DownArrow extends StatefulWidget
+{
+  const _DownArrow( { required this.onPressed } );
+
+  final VoidCallback onPressed;
+
+  @override
+  State< _DownArrow > createState() => _DownArrowState();
+}
+
+class _DownArrowState extends State< _DownArrow > with TickerProviderStateMixin
+{
+  late final AnimationController _fade = AnimationController(
+    vsync: this,
+    duration: const Duration( milliseconds: 700 ),
+  );
+
+  late final AnimationController _bounce = AnimationController(
+    vsync: this,
+    duration: const Duration( milliseconds: 800 ),
+  );
+
+  late final Animation< double > _opacity = CurvedAnimation(
+    parent: _fade,
+    curve: Curves.linear,
+  );
+
+  late final Animation< double > _offset = Tween< double >( begin: 0.0, end: 10.0 ).animate(
+    CurvedAnimation( parent: _bounce, curve: Curves.easeInOut ),
+  );
+
+  var _started = false;
+
+  @override
+  void didChangeDependencies()
+  {
+    super.didChangeDependencies();
+
+    if ( _started ) return;
+
+    _started = true;
+
+    if ( MediaQuery.disableAnimationsOf( context ) )
+    {
+      _fade.value = 1.0;
+      return;
+    }
+
+    _fade.forward().whenComplete(
+      ()
+      {
+        if ( mounted ) _bounce.repeat( reverse: true );
+      }
+    );
+  }
+
+  @override
+  void dispose()
+  {
+    _fade.dispose();
+    _bounce.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build( BuildContext context )
+  {
+    return AnimatedBuilder(
+      animation: Listenable.merge( [ _fade, _bounce ] ),
+
+      builder: ( context, child )
+      {
+        return Opacity(
+          opacity: _opacity.value,
+
+          child: Transform.translate(
+            offset: Offset( 0.0, _offset.value ),
+            child: child,
+          ),
+        );
+      },
+
+      child: IconButton(
+        tooltip: 'Projects',
+        onPressed: widget.onPressed,
+
+        icon: const Icon(
+          Icons.keyboard_double_arrow_down_rounded,
+          size: 48.0,
+        ),
+      ),
     );
   }
 }
