@@ -7,6 +7,7 @@ import 'dart:convert';
 // Import Flutter packages.
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 // Import Provider.
 import 'package:provider/provider.dart';
@@ -129,19 +130,35 @@ class _ProjectsBody extends StatelessWidget
               Row(
                 children:
                 [
-                  TextButton(
+                  OutlinedButton.icon(
                     onPressed: () => page.goTo( 0 ),
-                    child: const Text( 'Home' ),
+
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: Colors.white,
+                    ),
+
+                    icon: const Icon( Icons.arrow_back ),
+                    label: const Text( 'Return to Home' ),
                   ),
 
                   const Spacer(),
 
-                  TextButton(
+                  OutlinedButton.icon(
                     onPressed: page.openCertificates,
-                    child: const Text( 'Certificates' ),
+
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: Colors.white,
+                    ),
+
+                    icon: SvgPicture.asset( 'assets/icons/certificate.svg', width: 20.0, height: 20.0 ),
+                    label: const Text( 'Certificates' ),
                   ),
                 ],
               ),
+
+              const SizedBox( height: 12.0 ),
 
               Expanded(
                 child: ProjectDetailCard(
