@@ -111,27 +111,46 @@ class ProjectDetailCard extends StatelessWidget
 
       children:
       [
-        Text(
-          project.title,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
-          style: const TextStyle(
-            fontSize: 28.0,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.4,
-            height: 1.2,
-          ),
-        ),
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
 
-        const SizedBox( height: 10.0 ),
+              children: [
+                Text(
+                  project.title,
 
-        Text(
-          facts.join( '  ·  ' ),
+                  style: const TextStyle(
+                    fontSize: 28.0,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.4,
+                    height: 1.2,
+                  ),
+                ),
 
-          style: TextStyle(
-            fontSize: 13.0,
-            fontWeight: FontWeight.w600,
-            color: Colors.white.withValues( alpha: 0.55 ),
-          ),
+                const SizedBox( height: 10.0 ),
+
+                Text(
+                  facts.join( '  ·  ' ),
+
+                  style: TextStyle(
+                    fontSize: 13.0,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white.withValues( alpha: 0.55 ),
+                  ),
+                ),
+              ],
+            ),
+
+            ( project.logoPath != null && project.logoPath!.isNotEmpty ) ?
+              Image(
+                image: AssetImage( project.logoPath! ),
+                width: 250.0,
+              )
+            : const SizedBox.shrink(),
+          ],
         ),
 
         const SizedBox( height: 16.0 ),

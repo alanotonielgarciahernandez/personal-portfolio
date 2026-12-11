@@ -23,17 +23,18 @@
             "GraphQL",
             "MongoDB"
         ],
+        "logoPath": "assets/projects/images/personal-projects-logo.png",
         "imagePaths":
         [
-            "assets/projects/images/pp-1.png",
-            "assets/projects/images/pp-2.png",
-            "assets/projects/images/pp-3.png",
-            "assets/projects/images/pp-4.png",
-            "assets/projects/images/pp-5.png",
-            "assets/projects/images/pp-6.png",
-            "assets/projects/images/pp-7.png",
-            "assets/projects/images/pp-8.png",
-            "assets/projects/images/pp-9.png"
+            "assets/projects/images/personal-projects-1.png",
+            "assets/projects/images/personal-projects-2.png",
+            "assets/projects/images/personal-projects-3.png",
+            "assets/projects/images/personal-projects-4.png",
+            "assets/projects/images/personal-projects-5.png",
+            "assets/projects/images/personal-projects-6.png",
+            "assets/projects/images/personal-projects-7.png",
+            "assets/projects/images/personal-projects-8.png",
+            "assets/projects/images/personal-projects-9.png"
         ],
         "links":
         [
@@ -51,6 +52,42 @@
             }
         ],
         "certificateIds": [ "aprende-go" ]
+    },
+    {
+        "id": "personal-portfolio",
+        "title": "Personal Portfolio",
+        "summary": "Portfolio website for showcasing personal projects and certificates.",
+        "problem": "A portfolio website should showcase personal projects and certificates in a clean and organized way.",
+        "built": "The website is built with Flutter and Dart, and uses the Material UI library for the UI. The website is hosted on Firebase.",
+        "decisions": [ "Flutter and Dart for the website." ],
+        "outcome": "The website is published.",
+        "role": "Solo",
+        "status": "Live",
+        "year": "2026",
+        "technologies":
+        [
+            "Flutter",
+            "Dart"
+        ],
+        "logoPath": "assets/projects/images/personal-portfolio-logo.png",
+        "imagePaths":
+        [
+            "assets/projects/images/personal-portfolio-1.png",
+            "assets/projects/images/personal-portfolio-2.png",
+            "assets/projects/images/personal-portfolio-3.png"
+        ],
+        "links":
+        [
+            {
+                "url": "https://portfolio.alanotonielgarciahernandez.com",
+                "message": "View Project"
+            },
+            {
+                "url": "https://github.com/alanotonielgarciahernandez/personal-portfolio",
+                "message": "View Repository"
+            }
+        ],
+        "certificateIds": []
     },
     {
         "id": "pass-the-bomb-idea",
@@ -71,10 +108,11 @@
             "Roblox Studio",
             "Lua"
         ],
+        "logoPath": "",
         "imagePaths":
         [
-            "assets/projects/images/ptbi-1.png",
-            "assets/projects/images/ptbi-2.png"
+            "assets/projects/images/pass-the-bomb-idea-1.png",
+            "assets/projects/images/pass-the-bomb-idea-2.png"
         ],
         "links":
         [
@@ -108,10 +146,11 @@
             "Roblox Studio",
             "Lua"
         ],
+        "logoPath": "",
         "imagePaths":
         [
-            "assets/projects/images/tohi-1.png",
-            "assets/projects/images/tohi-2.png"
+            "assets/projects/images/tower-of-hell-idea-1.png",
+            "assets/projects/images/tower-of-hell-idea-2.png"
         ],
         "links":
         [

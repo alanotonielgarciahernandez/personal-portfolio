@@ -13,6 +13,8 @@ String? technologySlug( String technology )
     'MongoDB': 'mongodb',
     'Roblox Studio': 'robloxstudio',
     'Lua': 'lua',
+    'Flutter': 'flutter',
+    'Dart': 'dart',
   };
 
   return slugs[ technology ];

@@ -37,6 +37,9 @@ class Project
   // Technologies of the project.
   final List< String > technologies;
 
+  // Logo path of the project.
+  final String? logoPath;
+
   // Images of the project.
   final List< String > imagePaths;
   
@@ -59,6 +62,7 @@ class Project
       required this.status,
       required this.year,
       required this.technologies,
+      required this.logoPath,
       required this.imagePaths,
       required this.certificateIds,
       required this.links,
@@ -80,6 +84,7 @@ class Project
       status: json[ 'status' ] as String,
       year: json[ 'year' ] as String?,
       technologies: ( json[ 'technologies' ] as List< dynamic > ).cast< String >(),
+      logoPath: json[ 'logoPath' ] as String?,
       imagePaths: ( json[ 'imagePaths' ] as List< dynamic > ).cast< String >(),
       certificateIds: ( json[ 'certificateIds' ] as List< dynamic > ).cast< String >(),
 
