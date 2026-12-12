@@ -13,9 +13,6 @@ import 'package:personal_portfolio/models/project_model.dart';
 import 'package:personal_portfolio/helpers/html_extensions.dart';
 import 'package:personal_portfolio/helpers/technology_icons.dart';
 
-// Import theme.
-import 'package:personal_portfolio/theme/app_theme.dart';
-
 // Import widgets.
 import 'package:personal_portfolio/widgets/image_carousel.dart';
 
