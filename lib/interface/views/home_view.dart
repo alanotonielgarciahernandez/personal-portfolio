@@ -23,38 +23,62 @@ class HomeView extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
-    return Stack(
-      children:
-      [
-        // Portfolio logo.
-        const Positioned(
-          top: 28.0,
-          left: 28.0,
+    final width = MediaQuery.sizeOf( context ).width;
 
-          child: Image(
-            image: AssetImage( 'assets/logo.png' ),
-            width: 250.0,
+    final logoWidth = width < 700.0
+      ? ( width - 48.0 ).clamp( 140.0, 220.0 ).toDouble()
+      : 250.0;
+
+    return SafeArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+
+        children:
+        [
+          // Portfolio logo.
+          Padding(
+            padding: const EdgeInsets.fromLTRB( 24.0, 12.0, 24.0, 0.0 ),
+
+            child: Align(
+              alignment: Alignment.centerLeft,
+
+              child: Image(
+                image: const AssetImage( 'assets/logo.png' ),
+                width: logoWidth,
+              ),
+            ),
           ),
-        ),
 
-        // Name, role, pitch, and links.
-        Center(
-          child: _Intro(),
-        ),
+          // Name, role, pitch, and links. Scrolls when the screen is short.
+          Expanded(
+            child: LayoutBuilder(
+              builder: ( context, constraints )
+              {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB( 24.0, 24.0, 24.0, 8.0 ),
 
-        // Scroll down to projects.
-        Align(
-          alignment: Alignment.bottomCenter,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints( minHeight: constraints.maxHeight - 32.0 ),
 
-          child: Padding(
-            padding: const EdgeInsets.only( bottom: 24.0 ),
+                    child: Center(
+                      child: _Intro(),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          // Scroll down to projects.
+          Padding(
+            padding: const EdgeInsets.only( bottom: 8.0 ),
 
             child: _DownArrow(
               onPressed: () => context.read< LandingPageProvider >().goTo( 1 ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

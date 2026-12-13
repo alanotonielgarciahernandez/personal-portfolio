@@ -35,7 +35,8 @@ class ProjectDetailCard extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
-    final wide = MediaQuery.sizeOf( context ).width >= 900.0;
+    final width = MediaQuery.sizeOf( context ).width;
+    final wide = width >= 900.0;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -45,7 +46,7 @@ class ProjectDetailCard extends StatelessWidget
       ),
 
       child: Padding(
-        padding: const EdgeInsets.all( 24.0 ),
+        padding: EdgeInsets.all( width < 700.0 ? 16.0 : 24.0 ),
 
         child: wide ? _wide() : _narrow(),
       ),
@@ -67,7 +68,7 @@ class ProjectDetailCard extends StatelessWidget
 
         Expanded(
           flex: 4,
-          child: SingleChildScrollView( child: _copy() ),
+          child: SingleChildScrollView( child: _copy( wide: true ) ),
         ),
       ],
     );
@@ -87,13 +88,13 @@ class ProjectDetailCard extends StatelessWidget
             child: ImageCarousel( images: project.imagePaths ),
           ),
 
-          _copy(),
+          _copy( wide: false ),
         ],
       ),
     );
   }
 
-  Widget _copy()
+  Widget _copy( { required bool wide } )
   {
     final facts = [
       project.role,
@@ -108,47 +109,7 @@ class ProjectDetailCard extends StatelessWidget
 
       children:
       [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-
-              children: [
-                Text(
-                  project.title,
-
-                  style: const TextStyle(
-                    fontSize: 28.0,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.4,
-                    height: 1.2,
-                  ),
-                ),
-
-                const SizedBox( height: 10.0 ),
-
-                Text(
-                  facts.join( '  ·  ' ),
-
-                  style: TextStyle(
-                    fontSize: 13.0,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white.withValues( alpha: 0.55 ),
-                  ),
-                ),
-              ],
-            ),
-
-            ( project.logoPath != null && project.logoPath!.isNotEmpty ) ?
-              Image(
-                image: AssetImage( project.logoPath! ),
-                width: 250.0,
-              )
-            : const SizedBox.shrink(),
-          ],
-        ),
+        _heading( facts, wide: wide ),
 
         const SizedBox( height: 16.0 ),
 
@@ -206,11 +167,86 @@ class ProjectDetailCard extends StatelessWidget
         [
           const SizedBox( height: 12.0 ),
 
-          TextButton(
-            onPressed: onOpenCertificates,
-            child: Text( related.length == 1 ? 'Related course: ${ related.first.title }' : 'Related courses' ),
+          SizedBox(
+            width: double.infinity,
+
+            child: TextButton(
+              style: TextButton.styleFrom( alignment: Alignment.centerLeft ),
+              onPressed: onOpenCertificates,
+
+              child: Text(
+                related.length == 1 ? 'Related course: ${ related.first.title }' : 'Related courses',
+              ),
+            ),
           ),
         ],
+      ],
+    );
+  }
+
+  Widget _heading( List< String > facts, { required bool wide } )
+  {
+    final logoPath = project.logoPath;
+
+    final title = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children:
+      [
+        Text(
+          project.title,
+
+          style: const TextStyle(
+            fontSize: 28.0,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.4,
+            height: 1.2,
+          ),
+        ),
+
+        const SizedBox( height: 10.0 ),
+
+        Text(
+          facts.join( '  ·  ' ),
+
+          style: TextStyle(
+            fontSize: 13.0,
+            fontWeight: FontWeight.w600,
+            color: Colors.white.withValues( alpha: 0.55 ),
+          ),
+        ),
+      ],
+    );
+
+    if ( logoPath == null || logoPath.isEmpty ) return title;
+
+    final logo = Image(
+      image: AssetImage( logoPath ),
+      width: wide ? 220.0 : 180.0,
+    );
+
+    if ( !wide )
+    {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
+        children:
+        [
+          logo,
+          const SizedBox( height: 16.0 ),
+          title,
+        ],
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children:
+      [
+        Expanded( child: title ),
+        const SizedBox( width: 16.0 ),
+        logo,
       ],
     );
   }

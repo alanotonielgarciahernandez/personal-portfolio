@@ -29,7 +29,8 @@ class CertificateOverlay extends StatelessWidget
   {
     final width = MediaQuery.sizeOf( context ).width;
 
-    return Center(
+    return SafeArea(
+      child: Center(
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: 760.0,
@@ -96,6 +97,7 @@ class CertificateOverlay extends StatelessWidget
             ),
           ),
         ),
+      ),
     );
   }
 }

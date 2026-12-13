@@ -118,11 +118,22 @@ class _ProjectsBody extends StatelessWidget
       }
     }
 
+    final width = MediaQuery.sizeOf( context ).width;
+    final narrow = width < 700.0;
+
+    final headerStyle = OutlinedButton.styleFrom(
+      backgroundColor: Colors.transparent,
+      foregroundColor: Colors.white,
+      visualDensity: narrow ? VisualDensity.compact : VisualDensity.standard,
+      padding: narrow ? const EdgeInsets.symmetric( horizontal: 12.0, vertical: 12.0 ) : null,
+    );
+
     return Stack(
       children:
       [
-        Padding(
-          padding: const EdgeInsets.fromLTRB( 24.0, 12.0, 24.0, 16.0 ),
+        SafeArea(
+          child: Padding(
+          padding: EdgeInsets.fromLTRB( narrow ? 16.0 : 24.0, 12.0, narrow ? 16.0 : 24.0, 16.0 ),
 
           child: Column(
             children:
@@ -132,26 +143,16 @@ class _ProjectsBody extends StatelessWidget
                 [
                   OutlinedButton.icon(
                     onPressed: () => page.goTo( 0 ),
-
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      foregroundColor: Colors.white,
-                    ),
-
+                    style: headerStyle,
                     icon: const Icon( Icons.arrow_back ),
-                    label: const Text( 'Return to Home' ),
+                    label: Text( narrow ? 'Home' : 'Return to Home' ),
                   ),
 
                   const Spacer(),
 
                   OutlinedButton.icon(
                     onPressed: page.openCertificates,
-
-                    style: OutlinedButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      foregroundColor: Colors.white,
-                    ),
-
+                    style: headerStyle,
                     icon: SvgPicture.asset( 'assets/icons/certificate.svg', width: 20.0, height: 20.0 ),
                     label: const Text( 'Certificates' ),
                   ),
@@ -177,6 +178,7 @@ class _ProjectsBody extends StatelessWidget
               ),
             ],
           ),
+        ),
         ),
 
         if ( page.certificatesOpen ) ...
