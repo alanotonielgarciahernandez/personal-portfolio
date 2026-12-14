@@ -19,7 +19,7 @@ class MainLayout extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
-    final pageProvider = Provider.of< LandingPageProvider >( context, listen: false );
+    final pageProvider = context.watch< LandingPageProvider >();
     
     return Scaffold(
       body: PageView(

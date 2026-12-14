@@ -10,6 +10,9 @@ import 'package:personal_portfolio/models/certificate_model.dart';
 // Import helpers.
 import 'package:personal_portfolio/helpers/html_extensions.dart';
 
+// Import theme.
+import 'package:personal_portfolio/theme/app_theme.dart';
+
 
 class CertificateOverlay extends StatelessWidget
 {
@@ -42,9 +45,9 @@ class CertificateOverlay extends StatelessWidget
 
           child: DecoratedBox(
               decoration: BoxDecoration(
-                color: const Color( 0xFF16161C ),
+                color: AppTheme.surface,
                 borderRadius: BorderRadius.circular( 20.0 ),
-                border: Border.all( color: Colors.white.withValues( alpha: 0.1 ) ),
+                border: Border.all( color: AppTheme.ink( context, 0.1 ) ),
               ),
 
               child: Column(
@@ -58,14 +61,10 @@ class CertificateOverlay extends StatelessWidget
                     child: Row(
                       children:
                       [
-                        const Expanded(
+                        Expanded(
                           child: Text(
                             'Certificates',
-
-                            style: TextStyle(
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: Theme.of( context ).textTheme.titleLarge,
                           ),
                         ),
 
@@ -121,10 +120,8 @@ class _CertificateRow extends StatelessWidget
         Text(
           certificate.title,
 
-          style: const TextStyle(
-            fontSize: 18.0,
-            fontWeight: FontWeight.w600,
-            height: 1.3,
+          style: Theme.of( context ).textTheme.titleSmall?.copyWith(
+            color: AppTheme.ink( context ),
           ),
         ),
 
@@ -133,9 +130,8 @@ class _CertificateRow extends StatelessWidget
         Text(
           '${ certificate.instructor }  ·  ${ certificate.year }',
 
-          style: TextStyle(
-            fontSize: 13.0,
-            color: Colors.white.withValues( alpha: 0.55 ),
+          style: Theme.of( context ).textTheme.labelMedium?.copyWith(
+            color: AppTheme.ink( context, 0.55 ),
           ),
         ),
 
@@ -144,10 +140,8 @@ class _CertificateRow extends StatelessWidget
         Text(
           certificate.summary,
 
-          style: TextStyle(
-            fontSize: 14.0,
-            height: 1.55,
-            color: Colors.white.withValues( alpha: 0.78 ),
+          style: Theme.of( context ).textTheme.bodySmall?.copyWith(
+            color: AppTheme.ink( context, 0.78 ),
           ),
         ),
 

@@ -5,6 +5,9 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+// Import theme.
+import 'package:personal_portfolio/theme/app_theme.dart';
+
 // Import models.
 import 'package:personal_portfolio/models/certificate_model.dart';
 import 'package:personal_portfolio/models/project_model.dart';
@@ -14,7 +17,7 @@ import 'package:personal_portfolio/helpers/html_extensions.dart';
 import 'package:personal_portfolio/helpers/technology_icons.dart';
 
 // Import widgets.
-import 'package:personal_portfolio/widgets/image_carousel.dart';
+import 'package:personal_portfolio/widgets/widgets.dart';
 
 
 class ProjectDetailCard extends StatelessWidget
@@ -40,20 +43,20 @@ class ProjectDetailCard extends StatelessWidget
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: Colors.white.withValues( alpha: 0.04 ),
+        color: AppTheme.ink( context, 0.04 ),
         borderRadius: BorderRadius.circular( 20.0 ),
-        border: Border.all( color: Colors.white.withValues( alpha: 0.08 ) ),
+        border: Border.all( color: AppTheme.ink( context, 0.08 ) ),
       ),
 
       child: Padding(
         padding: EdgeInsets.all( width < 700.0 ? 16.0 : 24.0 ),
 
-        child: wide ? _wide() : _narrow(),
+        child: wide ? _wide( context ) : _narrow( context ),
       ),
     );
   }
 
-  Widget _wide()
+  Widget _wide( BuildContext context )
   {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,13 +71,13 @@ class ProjectDetailCard extends StatelessWidget
 
         Expanded(
           flex: 4,
-          child: SingleChildScrollView( child: _copy( wide: true ) ),
+          child: SingleChildScrollView( child: _copy( context, wide: true ) ),
         ),
       ],
     );
   }
 
-  Widget _narrow()
+  Widget _narrow( BuildContext context )
   {
     return SingleChildScrollView(
       child: Column(
@@ -88,13 +91,13 @@ class ProjectDetailCard extends StatelessWidget
             child: ImageCarousel( images: project.imagePaths ),
           ),
 
-          _copy( wide: false ),
+          _copy( context, wide: false ),
         ],
       ),
     );
   }
 
-  Widget _copy( { required bool wide } )
+  Widget _copy( BuildContext context, { required bool wide } )
   {
     final facts = [
       project.role,
@@ -109,24 +112,22 @@ class ProjectDetailCard extends StatelessWidget
 
       children:
       [
-        _heading( facts, wide: wide ),
+        _heading( context, facts, wide: wide ),
 
         const SizedBox( height: 16.0 ),
 
         Text(
           project.summary,
 
-          style: TextStyle(
-            fontSize: 15.0,
-            height: 1.6,
-            color: Colors.white.withValues( alpha: 0.86 ),
+          style: Theme.of( context ).textTheme.bodyMedium?.copyWith(
+            color: AppTheme.ink( context, 0.86 ),
           ),
         ),
 
-        _section( 'Problem', project.problem ),
-        _section( 'What I built', project.built ),
-        _decisions( project.decisions ),
-        _section( 'Outcome', project.outcome ),
+        _section( context, 'Problem', project.problem ),
+        _section( context, 'What I built', project.built ),
+        _decisions( context, project.decisions ),
+        _section( context, 'Outcome', project.outcome ),
 
         if ( project.technologies.isNotEmpty ) ...
         [
@@ -148,12 +149,7 @@ class ProjectDetailCard extends StatelessWidget
                   onPressed: () => openInNewTab( link.url ),
 
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    foregroundColor: Colors.white,
-                    side: BorderSide( color: Colors.white.withValues( alpha: 0.28 ) ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular( 10.0 ),
-                    ),
+                    textStyle: Theme.of( context ).textTheme.labelMedium,
                   ),
 
                   icon: const Icon( Icons.open_in_new_rounded, size: 18.0 ),
@@ -184,7 +180,7 @@ class ProjectDetailCard extends StatelessWidget
     );
   }
 
-  Widget _heading( List< String > facts, { required bool wide } )
+  Widget _heading( BuildContext context, List< String > facts, { required bool wide } )
   {
     final logoPath = project.logoPath;
 
@@ -196,11 +192,8 @@ class ProjectDetailCard extends StatelessWidget
         Text(
           project.title,
 
-          style: const TextStyle(
-            fontSize: 28.0,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.4,
-            height: 1.2,
+          style: Theme.of( context ).textTheme.headlineSmall?.copyWith(
+            color: AppTheme.ink( context ),
           ),
         ),
 
@@ -209,10 +202,8 @@ class ProjectDetailCard extends StatelessWidget
         Text(
           facts.join( '  ·  ' ),
 
-          style: TextStyle(
-            fontSize: 13.0,
-            fontWeight: FontWeight.w600,
-            color: Colors.white.withValues( alpha: 0.55 ),
+          style: Theme.of( context ).textTheme.labelMedium?.copyWith(
+            color: AppTheme.ink( context, 0.55 ),
           ),
         ),
       ],
@@ -251,7 +242,7 @@ class ProjectDetailCard extends StatelessWidget
     );
   }
 
-  Widget _section( String heading, String body )
+  Widget _section( BuildContext context, String heading, String body )
   {
     final text = body.trim();
 
@@ -268,11 +259,10 @@ class ProjectDetailCard extends StatelessWidget
           Text(
             heading,
 
-            style: TextStyle(
-              fontSize: 13.0,
+            style: Theme.of( context ).textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w700,
               letterSpacing: 0.4,
-              color: Colors.white.withValues( alpha: 0.5 ),
+              color: AppTheme.ink( context, 0.5 ),
             ),
           ),
 
@@ -281,10 +271,8 @@ class ProjectDetailCard extends StatelessWidget
           Text(
             text,
 
-            style: TextStyle(
-              fontSize: 15.0,
-              height: 1.6,
-              color: Colors.white.withValues( alpha: 0.78 ),
+            style: Theme.of( context ).textTheme.bodyMedium?.copyWith(
+              color: AppTheme.ink( context, 0.78 ),
             ),
           ),
         ],
@@ -292,7 +280,7 @@ class ProjectDetailCard extends StatelessWidget
     );
   }
 
-  Widget _decisions( List< String > decisions )
+  Widget _decisions( BuildContext context, List< String > decisions )
   {
     final items = decisions.map( ( decision ) => decision.trim() ).where( ( decision ) => decision.isNotEmpty && decision != '...' );
 
@@ -309,11 +297,10 @@ class ProjectDetailCard extends StatelessWidget
           Text(
             'Decisions',
 
-            style: TextStyle(
-              fontSize: 13.0,
+            style: Theme.of( context ).textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w700,
               letterSpacing: 0.4,
-              color: Colors.white.withValues( alpha: 0.5 ),
+              color: AppTheme.ink( context, 0.5 ),
             ),
           ),
 
@@ -326,10 +313,8 @@ class ProjectDetailCard extends StatelessWidget
               child: Text(
                 decision,
 
-                style: TextStyle(
-                  fontSize: 15.0,
-                  height: 1.6,
-                  color: Colors.white.withValues( alpha: 0.78 ),
+                style: Theme.of( context ).textTheme.bodyMedium?.copyWith(
+                  color: AppTheme.ink( context, 0.78 ),
                 ),
               ),
             ),
@@ -376,9 +361,9 @@ class _TechnologyBadge extends StatelessWidget
       padding: const EdgeInsets.symmetric( horizontal: 10.0, vertical: 6.0 ),
 
       decoration: BoxDecoration(
-        color: Colors.white.withValues( alpha: 0.06 ),
+        color: AppTheme.ink( context, 0.06 ),
         borderRadius: BorderRadius.circular( 999.0 ),
-        border: Border.all( color: Colors.white.withValues( alpha: 0.16 ) ),
+        border: Border.all( color: AppTheme.ink( context, 0.16 ) ),
       ),
 
       child: Row(
@@ -399,10 +384,8 @@ class _TechnologyBadge extends StatelessWidget
           Text(
             technology,
 
-            style: TextStyle(
-              fontSize: 12.0,
-              fontWeight: FontWeight.w600,
-              color: Colors.white.withValues( alpha: 0.86 ),
+            style: Theme.of( context ).textTheme.labelSmall?.copyWith(
+              color: AppTheme.ink( context, 0.86 ),
             ),
           ),
         ],

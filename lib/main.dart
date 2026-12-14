@@ -13,6 +13,9 @@ import 'package:provider/provider.dart';
 // Import Providers.
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
+// Import models.
+import 'package:personal_portfolio/models/profile_model.dart';
+
 // Import App Theme.
 import 'package:personal_portfolio/theme/app_theme.dart';
 
@@ -69,7 +72,7 @@ class _MyAppState extends State< MyApp >
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       
-      title: 'Personal Portfolio',
+      title: Profile().name,
       theme: AppTheme.darkTheme,
 
       initialRoute: '/',

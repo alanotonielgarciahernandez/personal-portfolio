@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 // Import models.
 import 'package:personal_portfolio/models/project_model.dart';
 
+// Import theme.
+import 'package:personal_portfolio/theme/app_theme.dart';
+
 
 class ProjectStrip extends StatelessWidget
 {
@@ -70,11 +73,11 @@ class _StripCard extends StatelessWidget
     final image = project.imagePaths.isEmpty ? '' : project.imagePaths.first;
 
     return Material(
-      color: Colors.white.withValues( alpha: selected ? 0.08 : 0.04 ),
+      color: AppTheme.ink( context, selected ? 0.08 : 0.04 ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular( 12.0 ),
         side: BorderSide(
-          color: Colors.white.withValues( alpha: selected ? 0.7 : 0.12 ),
+          color: AppTheme.ink( context, selected ? 0.7 : 0.12 ),
         ),
       ),
 
@@ -112,9 +115,9 @@ class _StripCard extends StatelessWidget
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
 
-                  style: TextStyle(
-                    fontSize: 14.0,
+                  style: Theme.of( context ).textTheme.bodySmall?.copyWith(
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: AppTheme.ink( context ),
                   ),
                 ),
               ),

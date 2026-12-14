@@ -15,6 +15,9 @@ import 'package:personal_portfolio/models/profile_model.dart';
 // Import HTML extensions.
 import 'package:personal_portfolio/helpers/html_extensions.dart';
 
+// Import theme.
+import 'package:personal_portfolio/theme/app_theme.dart';
+
 
 class HomeView extends StatelessWidget
 {
@@ -184,9 +187,9 @@ class _Intro extends StatelessWidget
   Widget build( BuildContext context )
   {
     final profile = Profile();
-
+    final text = Theme.of( context ).textTheme;
     final width = MediaQuery.sizeOf( context ).width;
-
+    final narrow = width < 700.0;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -197,11 +200,8 @@ class _Intro extends StatelessWidget
           profile.name,
           textAlign: TextAlign.center,
     
-          style: TextStyle(
-            fontSize: width < 700.0 ? 32.0 : 44.0,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -0.6,
-            height: 1.15,
+          style: ( narrow ? text.headlineMedium : text.displaySmall )?.copyWith(
+            color: AppTheme.ink( context ),
           ),
         ),
 
@@ -212,11 +212,8 @@ class _Intro extends StatelessWidget
           profile.role,
           textAlign: TextAlign.center,
     
-          style: TextStyle(
-            fontSize: 18.0,
-            fontWeight: FontWeight.w500,
-            height: 1.3,
-            color: Colors.white.withValues( alpha: 0.72 ),
+          style: text.titleMedium?.copyWith(
+            color: AppTheme.ink( context, 0.72 ),
           ),
         ),
 
@@ -227,10 +224,8 @@ class _Intro extends StatelessWidget
           profile.pitch,
           textAlign: TextAlign.center,
     
-          style: TextStyle(
-            fontSize: 16.0,
-            height: 1.6,
-            color: Colors.white.withValues( alpha: 0.72 ),
+          style: text.bodyLarge?.copyWith(
+            color: AppTheme.ink( context, 0.72 ),
           ),
         ),
 
@@ -298,15 +293,9 @@ class _LinkButton extends StatelessWidget {
       onPressed: () => openInNewTab( url ),
 
       style: OutlinedButton.styleFrom(
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
         minimumSize: const Size( 148.0, 64.0 ),
         padding: const EdgeInsets.symmetric( horizontal: 28.0, vertical: 18.0 ),
-        side: BorderSide( color: Colors.white.withValues( alpha: 0.28 ) ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular( 10.0 ),
-        ),
-        textStyle: const TextStyle( fontSize: 18.0, fontWeight: FontWeight.w600 ),
+        textStyle: Theme.of( context ).textTheme.labelLarge,
       ),
 
       icon: SvgPicture.asset( iconAsset, width: 26.0, height: 26.0 ),

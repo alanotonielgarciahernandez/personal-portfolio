@@ -252,8 +252,8 @@ class _CarouselArrow extends StatelessWidget
       icon: Icon( icon ),
 
       style: IconButton.styleFrom(
-        foregroundColor: Colors.white,
-        backgroundColor: Colors.black.withValues( alpha: 0.45 ),
+        foregroundColor: Theme.of( context ).colorScheme.onSurface,
+        backgroundColor: Theme.of( context ).colorScheme.scrim.withValues( alpha: 0.45 ),
         minimumSize: const Size( 36.0, 36.0 ),
         padding: EdgeInsets.zero,
       ),
@@ -290,7 +290,7 @@ class _CarouselDot extends StatelessWidget
           height: 7.0,
 
           decoration: BoxDecoration(
-            color: Colors.white.withValues( alpha: selected ? 0.95 : 0.45 ),
+            color: Theme.of( context ).colorScheme.onSurface.withValues( alpha: selected ? 0.95 : 0.45 ),
             borderRadius: BorderRadius.circular( 99.0 ),
           ),
         ),

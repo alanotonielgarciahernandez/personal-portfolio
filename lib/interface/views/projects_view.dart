@@ -18,9 +18,7 @@ import 'package:personal_portfolio/models/certificate_model.dart';
 import 'package:personal_portfolio/models/project_model.dart';
 
 // Import widgets.
-import 'package:personal_portfolio/widgets/certificate_overlay.dart';
-import 'package:personal_portfolio/widgets/project_detail_card.dart';
-import 'package:personal_portfolio/widgets/project_strip.dart';
+import 'package:personal_portfolio/widgets/widgets.dart';
 
 
 class ProjectsView extends StatefulWidget
@@ -107,11 +105,15 @@ class _ProjectsBody extends StatelessWidget
       return const Center( child: Text( 'No projects yet' ) );
     }
 
+    final wanted = ( page.selectedProjectId == null || page.selectedProjectId!.isEmpty )
+      ? 'personal-projects'
+      : page.selectedProjectId;
+
     var selected = projects.first;
 
     for ( final project in projects )
     {
-      if ( project.id == page.selectedProjectId )
+      if ( project.id == wanted )
       {
         selected = project;
         break;
@@ -122,8 +124,6 @@ class _ProjectsBody extends StatelessWidget
     final narrow = width < 700.0;
 
     final headerStyle = OutlinedButton.styleFrom(
-      backgroundColor: Colors.transparent,
-      foregroundColor: Colors.white,
       visualDensity: narrow ? VisualDensity.compact : VisualDensity.standard,
       padding: narrow ? const EdgeInsets.symmetric( horizontal: 12.0, vertical: 12.0 ) : null,
     );
@@ -186,7 +186,7 @@ class _ProjectsBody extends StatelessWidget
           Positioned.fill(
             child: GestureDetector(
               onTap: page.closeCertificates,
-              child: ColoredBox( color: Colors.black.withValues( alpha: 0.72 ) ),
+              child: ColoredBox( color: Theme.of( context ).colorScheme.scrim.withValues( alpha: 0.72 ) ),
             ),
           ),
 
