@@ -9,18 +9,16 @@ import 'package:material_ui/material_ui.dart';
 
 // Import Provider.
 import 'package:provider/provider.dart';
-
-// Import Providers.
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
-// Import models.
-import 'package:personal_portfolio/models/profile_model.dart';
-
-// Import App Theme.
-import 'package:personal_portfolio/theme/app_theme.dart';
+// Import Localization.
+import 'package:personal_portfolio/l10n/app_localizations.dart';
 
 // Import App Router.
 import 'package:personal_portfolio/router/router.dart';
+
+// Import App Theme.
+import 'package:personal_portfolio/theme/app_theme.dart';
 
 
 void main()
@@ -72,8 +70,12 @@ class _MyAppState extends State< MyApp >
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       
-      title: Profile().name,
+      title: AppLocalizations.of( context )?.name ?? '',
       theme: AppTheme.darkTheme,
+      
+      // Localization.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
 
       initialRoute: '/',
       onGenerateRoute: AppRouter.router.generator,

@@ -9,8 +9,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
-// Import models.
-import 'package:personal_portfolio/models/profile_model.dart';
+// Import Localization.
+import 'package:personal_portfolio/l10n/app_localizations.dart';
 
 // Import HTML extensions.
 import 'package:personal_portfolio/helpers/html_extensions.dart';
@@ -186,7 +186,6 @@ class _Intro extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
-    final profile = Profile();
     final text = Theme.of( context ).textTheme;
     final width = MediaQuery.sizeOf( context ).width;
     final narrow = width < 700.0;
@@ -197,7 +196,7 @@ class _Intro extends StatelessWidget
       [
         // Name.
         Text(
-          profile.name,
+          AppLocalizations.of( context )?.name ?? '',
           textAlign: TextAlign.center,
     
           style: ( narrow ? text.headlineMedium : text.displaySmall )?.copyWith(
@@ -209,7 +208,7 @@ class _Intro extends StatelessWidget
 
         // Role.
         Text(
-          profile.role,
+          AppLocalizations.of( context )?.role ?? '',
           textAlign: TextAlign.center,
     
           style: text.titleMedium?.copyWith(
@@ -221,7 +220,7 @@ class _Intro extends StatelessWidget
 
         // Pitch.
         Text(
-          profile.pitch,
+          AppLocalizations.of( context )?.pitch ?? '',
           textAlign: TextAlign.center,
     
           style: text.bodyLarge?.copyWith(
@@ -232,7 +231,7 @@ class _Intro extends StatelessWidget
         const SizedBox( height: 28.0 ),
         
         // Links.
-        _Links( profile: profile ),
+        _Links(),
       ],
     );
   }
@@ -240,9 +239,8 @@ class _Intro extends StatelessWidget
 
 class _Links extends StatelessWidget
 {
-  final Profile profile;
 
-  const _Links( { required this.profile } );
+  const _Links();
 
   @override
   Widget build( BuildContext context )
@@ -256,17 +254,17 @@ class _Links extends StatelessWidget
       [
         _LinkButton(
           label: 'GitHub',
-          url: profile.github,
+          url: AppLocalizations.of( context )?.github ?? '',
           iconAsset: 'assets/icons/github.svg',
         ),
         _LinkButton(
           label: 'Email',
-          url: 'mailto:${ profile.email }',
+          url: 'mailto:${ AppLocalizations.of( context )?.email ?? '' }',
           iconAsset: 'assets/icons/email.svg',
         ),
         _LinkButton(
           label: 'Resume',
-          url: profile.resume,
+          url: AppLocalizations.of( context )?.resume ?? '',
           iconAsset: 'assets/icons/resume.svg',
         ),
       ],
