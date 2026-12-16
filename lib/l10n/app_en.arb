@@ -1,19 +1,9 @@
 {
-  "name": "Alan Otoniel García Hernández",
-  "@name": { "description": "Greeting" },
+  "@@locale": "en",
 
   "role": "Web Developer",
-  "@role": { "description": "Greeting" },
+  "@role": { "description": "Role used in Home Screen" },
 
   "pitch": "I design and ship web applications and the APIs behind them.\nThe projects here are software I built, ran, and can walk through from the repository.",
-  "@pitch": { "description": "Greeting" },
-  
-  "github": "https://github.com/alanotonielgarciahernandez",
-  "@github": { "description": "Greeting" },
-
-  "email": "alanotonielgarciahernandez@protonmail.com",
-  "@email": { "description": "Greeting" },
-
-  "resume": "https://alanotonielgarciahernandez.com/cv",
-  "@resume": { "description": "Greeting" }
+  "@pitch": { "description": "Pitch used in Home Screen" }
 }

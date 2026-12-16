@@ -12,6 +12,9 @@ import 'package:personal_portfolio/providers/landing_page_provider.dart';
 // Import Localization.
 import 'package:personal_portfolio/l10n/app_localizations.dart';
 
+// Import models.
+import 'package:personal_portfolio/models/profile_model.dart';
+
 // Import HTML extensions.
 import 'package:personal_portfolio/helpers/html_extensions.dart';
 
@@ -186,6 +189,7 @@ class _Intro extends StatelessWidget
   @override
   Widget build( BuildContext context )
   {
+    final profile = Profile();
     final text = Theme.of( context ).textTheme;
     final width = MediaQuery.sizeOf( context ).width;
     final narrow = width < 700.0;
@@ -196,7 +200,7 @@ class _Intro extends StatelessWidget
       [
         // Name.
         Text(
-          AppLocalizations.of( context )?.name ?? '',
+          profile.name,
           textAlign: TextAlign.center,
     
           style: ( narrow ? text.headlineMedium : text.displaySmall )?.copyWith(
@@ -231,7 +235,7 @@ class _Intro extends StatelessWidget
         const SizedBox( height: 28.0 ),
         
         // Links.
-        _Links(),
+        _Links( profile: profile ),
       ],
     );
   }
@@ -239,8 +243,9 @@ class _Intro extends StatelessWidget
 
 class _Links extends StatelessWidget
 {
+  final Profile profile;
 
-  const _Links();
+  const _Links( { required this.profile } );
 
   @override
   Widget build( BuildContext context )
@@ -254,17 +259,17 @@ class _Links extends StatelessWidget
       [
         _LinkButton(
           label: 'GitHub',
-          url: AppLocalizations.of( context )?.github ?? '',
+          url: profile.github,
           iconAsset: 'assets/icons/github.svg',
         ),
         _LinkButton(
           label: 'Email',
-          url: 'mailto:${ AppLocalizations.of( context )?.email ?? '' }',
+          url: 'mailto:${ profile.email }',
           iconAsset: 'assets/icons/email.svg',
         ),
         _LinkButton(
           label: 'Resume',
-          url: AppLocalizations.of( context )?.resume ?? '',
+          url: profile.resume,
           iconAsset: 'assets/icons/resume.svg',
         ),
       ],

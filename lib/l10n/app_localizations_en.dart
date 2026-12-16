@@ -17,13 +17,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pitch =>
       'I design and ship web applications and the APIs behind them.\nThe projects here are software I built, ran, and can walk through from the repository.';
-
-  @override
-  String get github => 'https://github.com/alanotonielgarciahernandez';
-
-  @override
-  String get email => 'alanotonielgarciahernandez@protonmail.com';
-
-  @override
-  String get resume => 'https://alanotonielgarciahernandez.com/cv';
 }

@@ -1,19 +1,7 @@
 {
-  "name": "Alan Otoniel García Hernández",
-  "@name": { "description": "Greeting" },
+  "@@locale": "es",
 
   "role": "Desarrollador Web",
-  "@role": { "description": "Greeting" },
 
-  "pitch": "Diseño y lanzo aplicaciones web y las API que las respaldan.\nLos proyectos que se muestran aquí son programas que he creado, he puesto en marcha y puedo explicar paso a paso a partir del repositorio.",
-  "@pitch": { "description": "Greeting" },
-  
-  "github": "https://github.com/alanotonielgarciahernandez",
-  "@github": { "description": "Greeting" },
-
-  "email": "alanotonielgarciahernandez@protonmail.com",
-  "@email": { "description": "Greeting" },
-
-  "resume": "https://alanotonielgarciahernandez.com/cv",
-  "@resume": { "description": "Greeting" }
+  "pitch": "Diseño y lanzo aplicaciones web y las API que las respaldan.\nLos proyectos que se muestran aquí son programas que he creado, he puesto en marcha y puedo explicar paso a paso a partir del repositorio."
 }

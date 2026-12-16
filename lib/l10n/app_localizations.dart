@@ -94,41 +94,23 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
-  /// Greeting
+  /// Name used globally across the app
   ///
   /// In en, this message translates to:
   /// **'Alan Otoniel García Hernández'**
   String get name;
 
-  /// Greeting
+  /// Role used in Home Screen
   ///
   /// In en, this message translates to:
   /// **'Web Developer'**
   String get role;
 
-  /// Greeting
+  /// Pitch used in Home Screen
   ///
   /// In en, this message translates to:
   /// **'I design and ship web applications and the APIs behind them.\nThe projects here are software I built, ran, and can walk through from the repository.'**
   String get pitch;
-
-  /// Greeting
-  ///
-  /// In en, this message translates to:
-  /// **'https://github.com/alanotonielgarciahernandez'**
-  String get github;
-
-  /// Greeting
-  ///
-  /// In en, this message translates to:
-  /// **'alanotonielgarciahernandez@protonmail.com'**
-  String get email;
-
-  /// Greeting
-  ///
-  /// In en, this message translates to:
-  /// **'https://alanotonielgarciahernandez.com/cv'**
-  String get resume;
 }
 
 class _AppLocalizationsDelegate
