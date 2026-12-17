@@ -4,7 +4,11 @@
 // Import Flutter packages.
 import 'package:material_ui/material_ui.dart';
 
+// Import localization.
+import 'package:personal_portfolio/l10n/app_localizations.dart';
+
 // Import models.
+import 'package:personal_portfolio/models/project_copy.dart';
 import 'package:personal_portfolio/models/project_model.dart';
 
 // Import theme.
@@ -111,7 +115,7 @@ class _StripCard extends StatelessWidget
                 constraints: const BoxConstraints( maxWidth: 180.0 ),
 
                 child: Text(
-                  project.title,
+                  ProjectCopy.of( AppLocalizations.of( context ), project.id ).title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
 

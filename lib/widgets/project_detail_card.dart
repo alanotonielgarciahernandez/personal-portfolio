@@ -8,8 +8,12 @@ import 'package:material_ui/material_ui.dart';
 // Import theme.
 import 'package:personal_portfolio/theme/app_theme.dart';
 
+// Import localization.
+import 'package:personal_portfolio/l10n/app_localizations.dart';
+
 // Import models.
 import 'package:personal_portfolio/models/certificate_model.dart';
+import 'package:personal_portfolio/models/project_copy.dart';
 import 'package:personal_portfolio/models/project_model.dart';
 
 // Import helpers.
@@ -99,6 +103,8 @@ class ProjectDetailCard extends StatelessWidget
 
   Widget _copy( BuildContext context, { required bool wide } )
   {
+    final copy = ProjectCopy.of( AppLocalizations.of( context ), project.id );
+
     final facts = [
       project.role,
       project.status,
@@ -112,22 +118,22 @@ class ProjectDetailCard extends StatelessWidget
 
       children:
       [
-        _heading( context, facts, wide: wide ),
+        _heading( context, copy.title, facts, wide: wide ),
 
         const SizedBox( height: 16.0 ),
 
         Text(
-          project.summary,
+          copy.summary,
 
           style: Theme.of( context ).textTheme.bodyMedium?.copyWith(
             color: AppTheme.ink( context, 0.86 ),
           ),
         ),
 
-        _section( context, 'Problem', project.problem ),
-        _section( context, 'What I built', project.built ),
-        _decisions( context, project.decisions ),
-        _section( context, 'Outcome', project.outcome ),
+        _section( context, 'Problem', copy.problem ),
+        _section( context, 'What I built', copy.built ),
+        _decisions( context, copy.decisions ),
+        _section( context, 'Outcome', copy.outcome ),
 
         if ( project.technologies.isNotEmpty ) ...
         [
@@ -180,17 +186,17 @@ class ProjectDetailCard extends StatelessWidget
     );
   }
 
-  Widget _heading( BuildContext context, List< String > facts, { required bool wide } )
+  Widget _heading( BuildContext context, String title, List< String > facts, { required bool wide } )
   {
     final logoPath = project.logoPath;
 
-    final title = Column(
+    final heading = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
 
       children:
       [
         Text(
-          project.title,
+          title,
 
           style: Theme.of( context ).textTheme.headlineSmall?.copyWith(
             color: AppTheme.ink( context ),
@@ -209,7 +215,7 @@ class ProjectDetailCard extends StatelessWidget
       ],
     );
 
-    if ( logoPath == null || logoPath.isEmpty ) return title;
+    if ( logoPath == null || logoPath.isEmpty ) return heading;
 
     final logo = Image(
       image: AssetImage( logoPath ),
@@ -225,7 +231,7 @@ class ProjectDetailCard extends StatelessWidget
         [
           logo,
           const SizedBox( height: 16.0 ),
-          title,
+          heading,
         ],
       );
     }
@@ -235,7 +241,7 @@ class ProjectDetailCard extends StatelessWidget
 
       children:
       [
-        Expanded( child: title ),
+        Expanded( child: heading ),
         const SizedBox( width: 16.0 ),
         logo,
       ],

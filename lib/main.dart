@@ -14,6 +14,9 @@ import 'package:personal_portfolio/providers/landing_page_provider.dart';
 // Import Localization.
 import 'package:personal_portfolio/l10n/app_localizations.dart';
 
+// Import models.
+import 'package:personal_portfolio/models/profile_model.dart';
+
 // Import App Router.
 import 'package:personal_portfolio/router/router.dart';
 
@@ -70,7 +73,7 @@ class _MyAppState extends State< MyApp >
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       
-      title: AppLocalizations.of( context )?.name ?? '',
+      title: Profile().name,
       theme: AppTheme.darkTheme,
       
       // Localization.

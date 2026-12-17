@@ -7,24 +7,6 @@ class Project
   // ID of the project.
   final String id;
 
-  // Title of the project.
-  final String title;
-
-  // Summary of the project.
-  final String summary;
-
-  // Problem of the project.
-  final String problem;
-
-  // Built of the project.
-  final String built;
-
-  // Decisions of the project.
-  final List< String > decisions;
-
-  // Outcome of the project.
-  final String outcome;
-
   // Role of the project.
   final String role;
 
@@ -52,12 +34,6 @@ class Project
   Project(
     {
       required this.id,
-      required this.title,
-      required this.summary,
-      required this.problem,
-      required this.built,
-      required this.decisions,
-      required this.outcome,
       required this.role,
       required this.status,
       required this.year,
@@ -74,12 +50,6 @@ class Project
   {
     return Project(
       id: json[ 'id' ] as String,
-      title: json[ 'title' ] as String,
-      summary: json[ 'summary' ] as String,
-      problem: json[ 'problem' ] as String,
-      built: json[ 'built' ] as String,
-      decisions: ( json[ 'decisions' ] as List< dynamic > ).cast< String >(),
-      outcome: json[ 'outcome' ] as String,
       role: json[ 'role' ] as String,
       status: json[ 'status' ] as String,
       year: json[ 'year' ] as String?,
