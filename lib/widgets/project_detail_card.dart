@@ -12,6 +12,7 @@ import 'package:personal_portfolio/theme/app_theme.dart';
 import 'package:personal_portfolio/l10n/app_localizations.dart';
 
 // Import models.
+import 'package:personal_portfolio/models/certificate_copy.dart';
 import 'package:personal_portfolio/models/certificate_model.dart';
 import 'package:personal_portfolio/models/project_copy.dart';
 import 'package:personal_portfolio/models/project_model.dart';
@@ -130,10 +131,10 @@ class ProjectDetailCard extends StatelessWidget
           ),
         ),
 
-        _section( context, 'Problem', copy.problem ),
-        _section( context, 'What I built', copy.built ),
+        _section( context, AppLocalizations.of( context )?.projects_problem ?? 'Problem', copy.problem ),
+        _section( context, AppLocalizations.of( context )?.projects_built ?? '', copy.built ),
         _decisions( context, copy.decisions ),
-        _section( context, 'Outcome', copy.outcome ),
+        _section( context, AppLocalizations.of( context )?.projects_outcome ?? '', copy.outcome ),
 
         if ( project.technologies.isNotEmpty ) ...
         [
@@ -177,7 +178,7 @@ class ProjectDetailCard extends StatelessWidget
               onPressed: onOpenCertificates,
 
               child: Text(
-                related.length == 1 ? 'Related course: ${ related.first.title }' : 'Related courses',
+                related.length == 1 ? '${ AppLocalizations.of( context )?.projects_related_course ?? 'Related course' }: ${ CertificateCopy.of( AppLocalizations.of( context ), related.first.id ).title }' : AppLocalizations.of( context )?.projects_related_courses ?? 'Related courses',
               ),
             ),
           ),
@@ -301,7 +302,7 @@ class ProjectDetailCard extends StatelessWidget
         children:
         [
           Text(
-            'Decisions',
+            AppLocalizations.of( context )?.projects_decisions ?? 'Decisions',
 
             style: Theme.of( context ).textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w700,

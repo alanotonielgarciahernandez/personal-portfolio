@@ -55,42 +55,42 @@ class ProjectCopy
     {
       case 'personal-projects':
         return _from(
-          l10n.personal_projects_title,
-          l10n.personal_projects_summary,
-          l10n.personal_projects_problem,
-          l10n.personal_projects_built,
-          l10n.personal_projects_decisions,
-          l10n.personal_projects_outcome,
+          l10n.project_personal_projects_title,
+          l10n.project_personal_projects_summary,
+          l10n.project_personal_projects_problem,
+          l10n.project_personal_projects_built,
+          l10n.project_personal_projects_decisions,
+          l10n.project_personal_projects_outcome,
         );
 
       case 'personal-portfolio':
         return _from(
-          l10n.personal_portfolio_title,
-          l10n.personal_portfolio_summary,
-          l10n.personal_portfolio_problem,
-          l10n.personal_portfolio_built,
-          l10n.personal_portfolio_decisions,
-          l10n.personal_portfolio_outcome,
+          l10n.project_personal_portfolio_title,
+          l10n.project_personal_portfolio_summary,
+          l10n.project_personal_portfolio_problem,
+          l10n.project_personal_portfolio_built,
+          l10n.project_personal_portfolio_decisions,
+          l10n.project_personal_portfolio_outcome,
         );
 
       case 'pass-the-bomb-idea':
         return _from(
-          l10n.pass_the_bomb_idea_title,
-          l10n.pass_the_bomb_idea_summary,
-          l10n.pass_the_bomb_idea_problem,
-          l10n.pass_the_bomb_idea_built,
-          l10n.pass_the_bomb_idea_decisions,
-          l10n.pass_the_bomb_idea_outcome,
+          l10n.project_pass_the_bomb_idea_title,
+          l10n.project_pass_the_bomb_idea_summary,
+          l10n.project_pass_the_bomb_idea_problem,
+          l10n.project_pass_the_bomb_idea_built,
+          l10n.project_pass_the_bomb_idea_decisions,
+          l10n.project_pass_the_bomb_idea_outcome,
         );
 
       case 'tower-of-hell-idea':
         return _from(
-          l10n.tower_of_hell_idea_title,
-          l10n.tower_of_hell_idea_summary,
-          l10n.tower_of_hell_idea_problem,
-          l10n.tower_of_hell_idea_built,
-          l10n.tower_of_hell_idea_decisions,
-          l10n.tower_of_hell_idea_outcome,
+          l10n.project_tower_of_hell_idea_title,
+          l10n.project_tower_of_hell_idea_summary,
+          l10n.project_tower_of_hell_idea_problem,
+          l10n.project_tower_of_hell_idea_built,
+          l10n.project_tower_of_hell_idea_decisions,
+          l10n.project_tower_of_hell_idea_outcome,
         );
 
       default:

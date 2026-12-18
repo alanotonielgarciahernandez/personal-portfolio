@@ -7,12 +7,6 @@ class Certificate
   // ID of the certificate.
   final String id;
 
-  // Title shown as text on the certificate.
-  final String title;
-
-  // Summary shown under the title.
-  final String summary;
-
   // Image path shown under the summary.
   final String imagePath;
 
@@ -28,8 +22,6 @@ class Certificate
   Certificate(
     {
       required this.id,
-      required this.title,
-      required this.summary,
       required this.imagePath,
       required this.url,
       required this.instructor,
@@ -42,8 +34,6 @@ class Certificate
   {
     return Certificate(
       id: json[ 'id' ] as String,
-      title: json[ 'title' ] as String,
-      summary: json[ 'summary' ] as String,
       imagePath: json[ 'imagePath' ] as String,
       url: json[ 'url' ] as String,
       instructor: json[ 'instructor' ] as String,

@@ -98,11 +98,17 @@ class LandingPageProvider extends ChangeNotifier
     notifyListeners();
   }
 
-  void _jumpWhenReady( int index )
+  void _jumpWhenReady( int index, [ int attempt = 0 ] )
   {
     WidgetsBinding.instance.addPostFrameCallback( ( _ )
     {
-      if ( scrollController.hasClients && scrollController.page?.round() != index )
+      if ( !scrollController.hasClients )
+      {
+        if ( attempt < 8 ) _jumpWhenReady( index, attempt + 1 );
+        return;
+      }
+
+      if ( scrollController.page?.round() != index )
       {
         _applyingRoute = true;
         scrollController.jumpToPage( index );

@@ -80,8 +80,13 @@ class _MyAppState extends State< MyApp >
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
 
-      initialRoute: '/',
       onGenerateRoute: AppRouter.router.generator,
+      onGenerateInitialRoutes: ( String route )
+      {
+        return [
+          AppRouter.router.generator( RouteSettings( name: route ) )!,
+        ];
+      },
     );
   }
 }

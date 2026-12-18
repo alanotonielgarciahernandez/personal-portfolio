@@ -13,6 +13,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:personal_portfolio/providers/landing_page_provider.dart';
 
+// Import localization.
+import 'package:personal_portfolio/l10n/app_localizations.dart';
+
 // Import models.
 import 'package:personal_portfolio/models/certificate_model.dart';
 import 'package:personal_portfolio/models/project_model.dart';
@@ -145,7 +148,7 @@ class _ProjectsBody extends StatelessWidget
                     onPressed: () => page.goTo( 0 ),
                     style: headerStyle,
                     icon: const Icon( Icons.arrow_back ),
-                    label: Text( narrow ? 'Home' : 'Return to Home' ),
+                    label: Text( narrow ? AppLocalizations.of( context )?.projects_home_button_text ?? 'Home' : AppLocalizations.of( context )?.projects_return_to_home_text ?? 'Return to Home' ),
                   ),
 
                   const Spacer(),
@@ -154,7 +157,7 @@ class _ProjectsBody extends StatelessWidget
                     onPressed: page.openCertificates,
                     style: headerStyle,
                     icon: SvgPicture.asset( 'assets/icons/certificate.svg', width: 20.0, height: 20.0 ),
-                    label: const Text( 'Certificates' ),
+                    label: Text( AppLocalizations.of( context )?.projects_certificates_button_text ?? 'Certificates' ),
                   ),
                 ],
               ),
@@ -190,9 +193,11 @@ class _ProjectsBody extends StatelessWidget
             ),
           ),
 
-          CertificateOverlay(
-            certificates: content.certificates,
-            onClose: page.closeCertificates,
+          Positioned.fill(
+            child: CertificateOverlay(
+              certificates: content.certificates,
+              onClose: page.closeCertificates,
+            ),
           ),
         ],
       ],

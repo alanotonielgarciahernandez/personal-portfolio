@@ -172,7 +172,7 @@ class _DownArrowState extends State< _DownArrow > with TickerProviderStateMixin
       },
 
       child: IconButton(
-        tooltip: 'Projects',
+        tooltip: AppLocalizations.of( context )?.home_projects_button_tooltip ?? 'Projects',
         onPressed: widget.onPressed,
 
         icon: const Icon(
@@ -268,7 +268,7 @@ class _Links extends StatelessWidget
           iconAsset: 'assets/icons/email.svg',
         ),
         _LinkButton(
-          label: 'Resume',
+          label: AppLocalizations.of( context )?.home_resume_button_text ?? 'Resume',
           url: profile.resume,
           iconAsset: 'assets/icons/resume.svg',
         ),

@@ -4,7 +4,11 @@
 // Import Flutter packages.
 import 'package:material_ui/material_ui.dart';
 
+// Import localization.
+import 'package:personal_portfolio/l10n/app_localizations.dart';
+
 // Import models.
+import 'package:personal_portfolio/models/certificate_copy.dart';
 import 'package:personal_portfolio/models/certificate_model.dart';
 
 // Import helpers.
@@ -63,13 +67,13 @@ class CertificateOverlay extends StatelessWidget
                       [
                         Expanded(
                           child: Text(
-                            'Certificates',
+                            AppLocalizations.of( context )?.certificates_title ?? 'Certificates',
                             style: Theme.of( context ).textTheme.titleLarge,
                           ),
                         ),
 
                         IconButton(
-                          tooltip: 'Close',
+                          tooltip: AppLocalizations.of( context )?.certificates_close_button_tooltip ?? 'Close',
                           onPressed: onClose,
                           icon: const Icon( Icons.close_rounded ),
                         ),
@@ -111,6 +115,7 @@ class _CertificateRow extends StatelessWidget
   Widget build( BuildContext context )
   {
     final narrow = MediaQuery.sizeOf( context ).width < 700.0;
+    final text = CertificateCopy.of( AppLocalizations.of( context ), certificate.id );
 
     final copy = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +123,7 @@ class _CertificateRow extends StatelessWidget
       children:
       [
         Text(
-          certificate.title,
+          text.title,
 
           style: Theme.of( context ).textTheme.titleSmall?.copyWith(
             color: AppTheme.ink( context ),
@@ -138,7 +143,7 @@ class _CertificateRow extends StatelessWidget
         const SizedBox( height: 10.0 ),
 
         Text(
-          certificate.summary,
+          text.summary,
 
           style: Theme.of( context ).textTheme.bodySmall?.copyWith(
             color: AppTheme.ink( context, 0.78 ),
@@ -149,7 +154,7 @@ class _CertificateRow extends StatelessWidget
 
         TextButton(
           onPressed: () => openInNewTab( certificate.url ),
-          child: const Text( 'View Certificate' ),
+          child: Text( AppLocalizations.of( context )?.certificates_view_certificate_button_text ?? 'View Certificate' ),
         ),
       ],
     );
@@ -183,7 +188,7 @@ class _CertificateRow extends StatelessWidget
 
       children:
       [
-        SizedBox( width: 220.0, child: image ),
+        SizedBox( width: 220.0, height: 160.0, child: image ),
         Expanded( child: copy ),
       ],
     );
