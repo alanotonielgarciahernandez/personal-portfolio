@@ -7,9 +7,9 @@
   **Portafolio web en Flutter con una página de aterrizaje vertical para proyectos y certificados.**
 
   [ ![ Live Demo ]( https://img.shields.io/badge/Live_Demo-Visit_Site-brightgreen?style=flat-square&logo=safari ) ]( https://portfolio.alanotonielgarciahernandez.com )
-  [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
-  [![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+  [ ![ Flutter ]( https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white ) ]( https://flutter.dev/ )
+  [ ![ Dart ]( https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white ) ]( https://dart.dev/ )
+  [ ![ License: MIT ]( https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square ) ]( https://opensource.org/licenses/MIT )
 </div>
 
 ---
@@ -17,6 +17,11 @@
 ## Demo / Demostración
 
 **Live / En vivo:** [ https://portfolio.alanotonielgarciahernandez.com ]( https://portfolio.alanotonielgarciahernandez.com )
+
+<!-- Add screenshots -->
+![ Home ]( ./docs/screenshots/home.png )
+![ Projects ]( ./docs/screenshots/projects.png )
+![ Certificates ]( ./docs/screenshots/certificates.png )
 
 ## What it does / Qué hace
 
